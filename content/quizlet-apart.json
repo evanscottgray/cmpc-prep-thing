@@ -2,17 +2,31 @@
  "note": "Quizlet cards about the same thing, where one card's definition could also answer another's term. Cards in a group are never offered as wrong options for each other. The cards themselves stay as their author wrote them.",
  "groups": [
   [
+   "qz-025",
+   "qz-026",
    "qz-029",
    "qz-030",
-   "qz-031"
+   "qz-031",
+   "qz-032"
   ],
   [
+   "qz-033",
    "qz-037",
-   "qz-038"
+   "qz-038",
+   "qz-039"
+  ],
+  [
+   "qz-040",
+   "qz-041"
   ],
   [
    "qz-048",
    "qz-049"
+  ],
+  [
+   "qz-053",
+   "qz-055",
+   "qz-058"
   ],
   [
    "qz-062",
@@ -50,35 +64,16 @@
    "qz-106"
   ],
   [
+   "qz-108",
+   "qz-109"
+  ],
+  [
    "qz-118",
    "qz-119"
   ],
   [
-   "qz-141",
-   "qz-142"
-  ],
-  [
-   "qz-162",
-   "qz-163"
-  ],
-  [
-   "qz-164",
-   "qz-165"
-  ],
-  [
-   "qz-166",
-   "qz-167"
-  ],
-  [
-   "qz-173",
-   "qz-174",
-   "qz-178",
-   "qz-179"
-  ],
-  [
-   "qz-150",
-   "qz-151",
-   "qz-152"
+   "qz-121",
+   "qz-122"
   ],
   [
    "qz-124",
@@ -89,35 +84,37 @@
    "qz-127"
   ],
   [
-   "qz-108",
-   "qz-109"
-  ],
-  [
-   "qz-025",
-   "qz-026",
-   "qz-032"
-  ],
-  [
    "qz-132",
    "qz-134",
    "qz-135"
   ],
   [
-   "qz-053",
-   "qz-055",
-   "qz-058"
+   "qz-141",
+   "qz-142"
   ],
   [
-   "qz-033",
-   "qz-039"
+   "qz-150",
+   "qz-151",
+   "qz-152"
   ],
   [
-   "qz-040",
-   "qz-041"
+   "qz-161",
+   "qz-166",
+   "qz-167"
   ],
   [
-   "qz-121",
-   "qz-122"
+   "qz-162",
+   "qz-163"
+  ],
+  [
+   "qz-164",
+   "qz-165"
+  ],
+  [
+   "qz-173",
+   "qz-174",
+   "qz-178",
+   "qz-179"
   ]
  ]
 }
