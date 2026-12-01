@@ -95,6 +95,16 @@ Decisions made where the brief left room, plus enough state for a fresh session 
 - **Wrong options.** Picked each time a card is shown, from the 12 nearest cards in the set (it runs topic by topic, so they are plausible). `content/quizlet-apart.json` lists cards whose definitions could also answer each other's terms (for example "What does Horn's model state?" and "Explain Horn's model"); those are never offered against each other.
 - **The verdict names the letter** ("The answer is B, marked above.") instead of repeating a long definition.
 
+## v1.7.0 (Quizlet cards asked fairly)
+
+- **Why.** Reviewing the set as a learner: many answers could be picked without knowing the content. "What are the 4 stages…?" had one four-item option; "What does RE-AIM stand for?" had one option spelling R-E-A-I-M; "what is clutch performance?" had one option repeating "clutch performance". A guesser in `tests/unit/quizlet.test.ts` that uses only such cues (count, acronym letters, repeated words, list or not, choices named in the question) got 54% of cards right against 25% for chance. It now gets about 18%, and the test fails above 32%.
+- **The cards stay as written.** Only how they're asked changed (`src/lib/quizlet.ts`).
+- **Wrong options that look like the answer.** Drawn from the whole set, scored by topic (nearness in the set and shared words) and by look (item count, length). A term asking for a count gets only options with that many items. Three are drawn by weight from the eight best, so a clear best fit comes up nearly every time and close ones take turns.
+- **Asked either way, as Quizlet does.** A card can show its definition and four terms phrased alike (names with names, "what is" questions with "what is" questions, "the 4…" with other questions asking for 4). Its term's words are blanked in the definition until it's answered, then shown marked; a word every option shares stays. A definition that repeats its term is always asked this way, the rest half the time. A term whose acronym its definition spells out (DISC, IZOF) is only asked as written.
+- **Hand-written wrong options** (`content/quizlet-lures.json`) for 17 cards the set can't hide: acronyms and lettered lists (each option spells the same letters, as in OARS, PETTLEP, the 5R's), "which of these" questions (the other C's, the other stress-injury components, "stage models"), and three lists the set has no look-alikes for (Fitts and Posner's stages, the ACSI-28's seven, the process communication types). Each is plainly wrong to someone who knows the card. In the lists each option shares as many items with each other option as the answer does, so the answer isn't the one most like the rest (checked in the unit test). The validator checks each has exactly three, all different from the answer.
+- **Notes wait.** A whole-line `**note**` marks its option, so notes are left out of options and prompts until the card is answered, then shown in bold as written.
+- **Left as is.** "Which component of the stress injury model…" can still be guessed by its shared word "stress", and the "cognitive appraisal or stage models?" question names its two choices: the set's own wording.
+
 ## Resuming work
 
 - Run `npm ci`, `npm run validate`, `npm test`, `npm run build`, `npm run e2e`.

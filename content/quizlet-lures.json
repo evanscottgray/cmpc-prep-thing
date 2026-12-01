@@ -1,0 +1,90 @@
+{
+ "note": "Hand-written wrong options for Quizlet cards whose answer the set's other definitions can't hide: acronyms and lettered lists (the answer is the only option spelling the letters), and questions that name or imply their choices. Each is plainly wrong to someone who knows the card. In list options each wrong option shares as many items with each other option as the answer does, so the answer isn't the one most like the rest. The cards themselves stay as their author wrote them.",
+ "lures": {
+  "qz-028": [
+   "history of stressors",
+   "personality",
+   "coping resources"
+  ],
+  "qz-036": [
+   "stage models",
+   "both have equal empirical support",
+   "neither has been tested empirically"
+  ],
+  "qz-048": [
+   "Rational Emotive Behavior Therapy (Ellis)\n- activating agent (A) -> irrational Belief (B) -> Cognitions (C) -> Defusion (D) -> Evaluation (E)",
+   "Rational Emotive Behavior Therapy (Ellis)\n- activating agent (A) -> Behavior (B) -> Consequences (C) -> Desensitization (D) -> Evaluation (E)",
+   "Rational Emotive Behavior Therapy (Ellis)\n- activating agent (A) -> Behavior (B) -> Cognitions (C) -> Disputation (D) -> Emotional release (E)"
+  ],
+  "qz-055": [
+   "Open ended questions\nadvice\nreassurance\nsupport",
+   "Observations\naffirmations\nreassurance\nsolutions",
+   "Observations\nadvice\nreflections\nself-efficacy"
+  ],
+  "qz-056": [
+   "Partnership\nAutonomy\nCollaboration\nEmpathy",
+   "Planning\nAcceptance\nCollaboration\nEngagement",
+   "Planning\nAutonomy\nCompassion\nEducation"
+  ],
+  "qz-076": [
+   "Competence\nCommunication\nCohesion\nCloseness",
+   "Commitment\nConfidence\nCohesion\nConsistency",
+   "Commitment\nCommunication\nConnection\nCourage"
+  ],
+  "qz-077": [
+   "confidence",
+   "connection",
+   "character"
+  ],
+  "qz-101": [
+   "Reach\nEngagement\nAccess\nImpact\nMonitoring",
+   "Relevance\nEffectiveness\nAccess\nIntegration\nMeasurement",
+   "Relevance\nEngagement\nAdoption\nInvolvement\nMotivation"
+  ],
+  "qz-128": [
+   "1. Cognitive Stage\n2. Motor Stage\n3. Refinement Stage\n\na three stage model that explains skill acquisition",
+   "1. Perceptual Stage\n2. Associative Stage\n3. Refinement Stage\n\na three stage model that explains skill acquisition",
+   "1. Perceptual Stage\n2. Motor Stage\n3. Autonomous Stage\n\na three stage model that explains skill acquisition"
+  ],
+  "qz-137": [
+   "coping with adversity\nperforming under fatigue\nimagery/mental rehearsal\nconcentration\nemotional control\nteam cohesion\nleadership",
+   "coping with injury\npeaking under pressure\nimagery/mental rehearsal\nself-talk\nfreedom from worry\nteam cohesion\nrelaxation",
+   "coping with injury\nperforming under fatigue\ngoal setting/mental prep\nself-talk\nemotional control\nconfidence and achievement motivation\nautomaticity"
+  ],
+  "qz-138": [
+   "test of performance strategies that looks at the following in performance and competition:\n\ngoal setting\ncoachability\nconfidence\nimagery\nfreedom from worry\ncoping with adversity\nsomatic anxiety\ncognitive anxiety",
+   "test of performance strategies that looks at the following in performance and competition:\n\nconcentration\nautomaticity\nconfidence\npeaking under pressure\nactivation\ncoping with adversity\nmotivation\nleadership",
+   "test of performance strategies that looks at the following in performance and competition:\n\nconcentration\ncoachability\nemotional control\npeaking under pressure\nfreedom from worry\nself-talk\nteam cohesion\nattentional focus"
+  ],
+  "qz-142": [
+   "the thinker\nthe supporter\nthe achiever\nthe rebel\nthe dreamer\nthe influencer",
+   "the analyzer\nthe harmonizer\nthe achiever\nthe challenger\nthe imaginer\nthe influencer",
+   "the analyzer\nthe supporter\nthe persister\nthe challenger\nthe dreamer\nthe promoter"
+  ],
+  "qz-144": [
+   "Athlete intelligence quotient\n\nmeasures athletes emotional intelligence",
+   "Athlete inventory questionnaire\n\nmeasures athletes cognitive skills",
+   "Athlete inventory questionnaire\n\nmeasures athletes emotional intelligence"
+  ],
+  "qz-147": [
+   "Physical\nExecution\nTechnique\nTiming\nLoad\nEffort\nPerformance",
+   "Practice\nEnvironment\nTechnique\nTempo\nLearning\nEffort\nPreparation",
+   "Practice\nExecution\nTask\nTempo\nLoad\nEmotion\nPurpose"
+  ],
+  "qz-148": [
+   "Ask, Connect, Engage suicide intervention\n\nThe ARMY's only suicide intervention program",
+   "Assess, Care, Engage suicide intervention\n\nThe ARMY's only suicide intervention program",
+   "Assess, Connect, Escort suicide intervention\n\nThe ARMY's only suicide intervention program"
+  ],
+  "qz-159": [
+   "Transactional Leadership",
+   "Authentic Leadership",
+   "Democratic Leadership"
+  ],
+  "qz-178": [
+   "reflecting\nrecognizing\nreinforcing\nreviewing\nrecruiting",
+   "relating\nrepresenting\nreinforcing\nresponding\nreframing",
+   "relating\nrecognizing\nrealizing\nrewarding\nregulating"
+  ]
+ }
+}

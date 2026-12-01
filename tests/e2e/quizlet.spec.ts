@@ -4,20 +4,40 @@ import { go, onboard, shot } from './helpers';
 
 type Q = { id: string; term: string; def: string };
 const flat = (s: string) => s.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
-/** Answers the card showing, rightly or wrongly on purpose (the key is read from the bank). Returns the letter of the right option. */
+const bankCards = (page: Page): Promise<Q[]> => page.evaluate(async () => (await (await fetch('./data/bank.json')).json()).quizlet);
+const shownDef = (d: string) => flat(d.split('\n').filter((l) => !/^\*\*[\s\S]*\*\*$/.test(l.trim())).join('\n')); // notes are left out until answered
+const wordsOf = (s: string) => new Set(s.toLowerCase().match(/[a-z]{4,}/g) ?? []);
+/**
+ * Answers the card showing, rightly or wrongly on purpose (the key is read from the bank), whichever way round it's
+ * asked: a term and four definitions, or a definition (some words blanked) and four terms. Returns the right letter.
+ */
 async function answerCard(page: Page, how: 'right' | 'wrong') {
-  const term = await page.locator('#flash-prompt').innerText();
-  const q: Q = await page.evaluate(async (t) => (await (await fetch('./data/bank.json')).json()).quizlet.find((x: Q) => x.term === t), term);
+  const cards = await bankCards(page);
+  const prompt = await page.locator('#flash-prompt').innerText();
   const opts = page.locator('.flash-opt');
   await expect(opts).toHaveCount(4);
-  const texts = (await opts.allInnerTexts()).map(flat);
-  const k = texts.findIndex((t) => t.endsWith(flat(q.def)));
-  expect(k, `the definition of "${term}" is offered`).toBeGreaterThanOrEqual(0);
+  const texts = (await page.locator('.flash-opt .otext').allInnerTexts()).map((t) => flat(t.replace(/^[A-D]\.\s*/, ''))); // less the letter read to screen readers
+  let k: number;
+  if (!(await page.locator('#flash-prompt.flash-def').count())) { // a term, and four definitions
+    const q = cards.find((x) => x.term === prompt)!;
+    k = texts.findIndex((t) => t === shownDef(q.def));
+  } else { // the option whose card's definition shares the most words with what's shown
+    const seen = wordsOf(prompt);
+    const score = texts.map((t) => { const q = cards.find((x) => x.term.replace(/\s*\?$/, '') === t || x.term === t); return q ? [...wordsOf(q.def)].filter((w) => seen.has(w)).length : -1; });
+    k = score.indexOf(Math.max(...score));
+  }
+  expect(k, `the answer to "${prompt.slice(0, 60)}" is offered`).toBeGreaterThanOrEqual(0);
   await opts.nth(how === 'right' ? k : (k + 1) % 4).click();
   await expect(page.locator('#flash-verdict')).toBeVisible();
   await expect(opts.nth(k)).toHaveClass(/is-correct/);
   return 'ABCD'[k];
 }
+/** Makes these Quizlet cards due, so a round of that many asks them. */
+const makeDue = (page: Page, ids: string[]) => page.evaluate(async (ids) => {
+  const db: IDBDatabase = await new Promise((res, rej) => { const r = indexedDB.open('cmpc-prep', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  await new Promise((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put({ srs: Object.fromEntries(ids.map((id) => [id, { box: 1, due: '2020-01-01', last: 1 }])), days: [] }, 'flash'); t.oncomplete = res; });
+  db.close();
+}, ids);
 const stored = (page: Page) => page.evaluate(async () => {
   const db: IDBDatabase = await new Promise((res, rej) => { const r = indexedDB.open('cmpc-prep', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const v = await new Promise<any>((res) => { const q = db.transaction('kv').objectStore('kv').get('flash'); q.onsuccess = () => res(q.result); });
@@ -40,9 +60,8 @@ test('Quizlet cards: their own pool and progress, pick the definition, line brea
   await dialog.getByRole('button', { name: 'Start', exact: true }).click();
 
   await expect(page.getByRole('heading', { name: 'Card 1 of 10' })).toBeVisible();
-  await expect(page.locator('.flash-card .eyebrow')).toHaveText('Pick the definition');
+  await expect(page.locator('.flash-card .eyebrow')).toHaveText(/^Pick the (definition|term|question it answers)$/);
   await expect(page.locator('main')).toContainText('Quizlet set');
-  await expect(page.locator('.flash-opt .otext').first()).toHaveCSS('white-space', 'pre-line');
   await shot(page, '71-quizlet-question');
   const letter = await answerCard(page, 'right');
   await expect(page.locator('#flash-verdict')).toContainText(`Correct. The answer is ${letter}, marked above.`);
@@ -66,20 +85,42 @@ test('Quizlet cards: their own pool and progress, pick the definition, line brea
   await expect(page.locator('.stat', { hasText: 'Quizlet cards practised' })).toContainText('2/185');
 });
 
-test('a typed list keeps its line breaks, and its **note** shows in bold', async ({ page }) => {
+test('asked as written: a typed list keeps its line breaks, and its **note** shows in bold once answered', async ({ page }) => {
   await onboard(page);
-  // Make qz-035 (adherence to injury prevention: blank lines and a **bold** note) due, so a one-card round asks it.
-  await page.evaluate(async () => {
-    const db: IDBDatabase = await new Promise((res, rej) => { const r = indexedDB.open('cmpc-prep', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-    await new Promise((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put({ srs: { 'qz-035': { box: 1, due: '2020-01-01', last: 1 } }, days: [] }, 'flash'); t.oncomplete = res; });
-    db.close();
-  });
+  await makeDue(page, ['qz-101']); // What does RE-AIM stand for? Five lines and a **note**; its wrong options spell R-E-A-I-M too
   await page.reload();
   await go(page, 'flash?n=1&pool=quizlet');
-  await expect(page.locator('#flash-prompt')).toHaveText('Factors that predict adherence to sport injury prevention');
-  const opt = page.locator('.flash-opt .otext', { hasText: 'adherence to programs increase' });
-  await expect(opt.locator('strong')).toHaveText('adherence to programs increase when the intervention emphasizes enhancement rather than prevention');
-  expect(await opt.innerText()).toContain('perceived benefits)\n\ngender, age, experience, previous injury\n\nextrinsic');
-  await expect(opt).not.toContainText('**');
+  await expect(page.locator('.flash-card .eyebrow')).toHaveText('Pick the definition');
+  await expect(page.locator('#flash-prompt')).toHaveText('What does RE-AIM stand for?');
+  const opts = page.locator('.flash-opt .otext');
+  await expect(opts.first()).toHaveCSS('white-space', 'pre-line');
+  for (const t of await opts.allInnerTexts()) expect(t.replace(/^[A-D]\.\s*/, '').split('\n').map((l) => l[0]).join('')).toBe('REAIM');
+  await expect(page.locator('.flash-opts')).not.toContainText('5 dimensions'); // the note would mark the answer
   await shot(page, '73-quizlet-typed-list');
+  const right = opts.filter({ hasText: 'Effectiveness' }).filter({ hasText: 'Implementation' });
+  await right.click();
+  await expect(right.locator('strong')).toHaveText(/^5 dimensions that help program planners/);
+  expect(await right.innerText()).toContain('Reach\nEffectiveness\nAdoption\nImplementation\nMaintenance\n\n5 dimensions');
+  await expect(right).not.toContainText('**');
+});
+
+test('asked the other way round: the definition with its term blanked, four terms, then the blank filled', async ({ page }) => {
+  await onboard(page);
+  await makeDue(page, ['qz-009']); // reversal theory: "…these SHIFTS are called reversals."
+  await page.reload();
+  await go(page, 'flash?n=1&pool=quizlet');
+  await expect(page.locator('.flash-card .eyebrow')).toHaveText('Pick the term');
+  const prompt = page.locator('#flash-prompt');
+  await expect(prompt).toContainText('these SHIFTS are called');
+  await expect(prompt).not.toContainText('reversals');
+  await expect(prompt.locator('.blank')).toHaveCount(1);
+  await expect(prompt).toHaveCSS('white-space', 'pre-line');
+  await expect(page.locator('.flash-opt')).toHaveCount(4);
+  await expect(page.locator('.flash-opt', { hasText: 'reversal theory' })).toHaveCount(1);
+  await shot(page, '74-quizlet-pick-term');
+  await page.locator('.flash-opt', { hasText: 'reversal theory' }).click();
+  await expect(page.locator('#flash-verdict')).toContainText('Correct');
+  await expect(prompt.locator('mark.filled')).toHaveText('reversals');
+  await expect(prompt.locator('.blank')).toHaveCount(0);
+  await shot(page, '75-quizlet-pick-term-verdict');
 });

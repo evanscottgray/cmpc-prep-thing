@@ -3,7 +3,8 @@ import type { Flash, FlashPool, KgId, SrsEntry } from '../types';
 import { ctx } from '../ctx';
 import { navigate } from '../router';
 import { plural } from '../lib/dates';
-import { boldRuns, buildRound, flashBank, flashCounts, gradeFlash, isAheadNow, isQuizlet, isRight, optionOrder, roundStamp, withChoices } from '../lib/flash';
+import { buildRound, flashBank, flashCounts, gradeFlash, isAheadNow, isQuizlet, isRight, optionOrder, roundStamp, withChoices } from '../lib/flash';
+import { boldRuns, hiddenRuns, withoutNotes } from '../lib/quizlet';
 import { isLight, plan } from '../lib/plan';
 import { Meter, Page, Seg } from '../ui/bits';
 import { Modal } from '../ui/dialog';
@@ -17,8 +18,16 @@ const MILESTONE = (n: number) => n === 3 || n === 5 || (n >= 10 && n % 5 === 0);
 const NAME: Record<FlashPool, string> = { facts: 'Flash drill', quizlet: 'Quizlet cards' };
 const NOUN: Record<FlashPool, string> = { facts: 'fact', quizlet: 'card' };
 
-/** A Quizlet definition as its author typed it: line breaks kept (by CSS), **emphasis** in bold. */
-const Typed = ({ text }: { text: string }) => <>{boldRuns(text).map(([t, b]) => (b ? <strong>{t}</strong> : t))}</>;
+/**
+ * A Quizlet definition as its author typed it: line breaks kept (by CSS), **emphasis** in bold. Until it's answered
+ * (`done`) its whole-line notes are left out and the words in `hide` show as a blank; then they show, marked.
+ */
+function Typed({ text, done, hide }: { text: string; done: boolean; hide?: string[] }) {
+  return <>{boldRuns(done ? text : withoutNotes(text)).map(([t, b]) => {
+    const runs = hiddenRuns(t, hide).map(([w, h]) => (!h ? w : done ? <mark class="filled">{w}</mark> : <span class="blank"><span class="sr-only">blank</span></span>));
+    return b ? <strong>{runs}</strong> : runs;
+  })}</>;
+}
 
 /** Size and topic for a round, from Study. Today starts a mixed round of 10 directly. */
 export function FlashSetup({ onClose, pool = 'facts' }: { onClose: () => void; pool?: FlashPool }) {
@@ -35,7 +44,7 @@ export function FlashSetup({ onClose, pool = 'facts' }: { onClose: () => void; p
   return (
     <Modal title={NAME[pool]} onClose={onClose}>
       {qz
-        ? <p class="small muted">Terms from a Quizlet set shared by a fellow learner, kept as written and not checked against this app's sources. Pick the matching definition. Separate from your exam scores and the flash drill.</p>
+        ? <p class="small muted">Terms from a Quizlet set shared by a fellow learner, kept as written and not checked against this app's sources. Match each term to its definition, or a definition to its term. Separate from your exam scores and the flash drill.</p>
         : <p class="small muted">Quick recall: multiple choice and true/false, with the reason after each answer. Separate from your exam scores.</p>}
       {!qz && <label class="field"><span class="label">Topic</span>
         <select class="input" value={kg} onChange={(e) => setKg((e.target as HTMLSelectElement).value as KgId | '')}>
@@ -180,8 +189,10 @@ function FlashRound({ n, kg, pool, onAgain }: { n: number; kg: KgId | ''; pool: 
       </div>
       <div class="session-progress"><Meter value={(100 * Math.min(firstTries, total)) / Math.max(1, total)} label={`${Math.min(firstTries, total)} of ${total} ${noun}s answered`} /></div>
       <div class="card flash-card">
-        <div class="eyebrow">{qz ? 'Pick the definition' : f.type === 'tf' ? 'True or false?' : f.prompt.includes('____') ? 'Fill the blank' : 'Quick recall'}</div>
-        <p class="flash-prompt" id="flash-prompt" tabIndex={-1}>{f.prompt}</p>
+        <div class="eyebrow">{qz ? (f.ask === 'term' ? 'Pick the term' : f.ask === 'question' ? 'Pick the question it answers' : 'Pick the definition') : f.type === 'tf' ? 'True or false?' : f.prompt.includes('____') ? 'Fill the blank' : 'Quick recall'}</div>
+        {f.ask
+          ? <p class="flash-prompt flash-def" id="flash-prompt" tabIndex={-1}><Typed text={f.prompt} done={answered} hide={f.hide} /></p>
+          : <p class="flash-prompt" id="flash-prompt" tabIndex={-1}>{f.prompt}</p>}
         {!answered && <p class="small muted" style={{ margin: 0 }}>Answer in your head first, then tap.</p>}
       </div>
       {f.type === 'tf'
@@ -190,7 +201,7 @@ function FlashRound({ n, kg, pool, onAgain }: { n: number; kg: KgId | ''; pool: 
           </div>
         : <div class="opts flash-opts" role="group" aria-label="Answer options">
             {order.map((o, d) => <button class={`opt flash-opt${answered ? (o === f.answer ? ' is-correct' : o === choice ? ' is-wrong' : ' is-other') : ''}`} disabled={answered} onClick={() => answer(o)}>
-              <span class="opt-main"><span class="letter" aria-hidden="true">{LET[d]}</span><span class={`otext${qz ? ' typed' : ''}`}><span class="sr-only">{LET[d]}. </span>{qz ? <Typed text={f.options![o]} /> : f.options![o]}</span></span>
+              <span class="opt-main"><span class="letter" aria-hidden="true">{LET[d]}</span><span class={`otext${qz && !f.ask ? ' typed' : ''}`}><span class="sr-only">{LET[d]}. </span>{qz && !f.ask ? <Typed text={f.options![o]} done={answered} /> : f.options![o]}</span></span>
             </button>)}
           </div>}
       {answered && <FlashVerdict f={f} ok={ok} retry={slot.retry} guessed={guessed} milestone={milestone ? t.run : 0} letter={LET[order.indexOf(f.answer as number)]} />}

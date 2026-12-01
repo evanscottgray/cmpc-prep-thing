@@ -423,6 +423,14 @@ if (flashArg) {
     for (const id of g ?? []) { if (!qids.has(id)) err(`quizlet-apart: unknown id ${id}`); if (grouped.has(id)) err(`quizlet-apart: ${id} is in two groups`); grouped.add(id); }
   }
   if (quizlet.length && new Set(quizlet.map((q) => q.def)).size < 4) err('Quizlet set needs at least 4 different definitions (one answer and three distractors)');
+  const lures = fs.existsSync(path.join(ROOT, 'content/quizlet-lures.json')) ? rd('content/quizlet-lures.json').lures : {};
+  for (const [id, l] of Object.entries(lures)) {
+    const q = quizlet.find((x) => x.id === id);
+    if (!q) { err(`quizlet-lures: unknown id ${id}`); continue; }
+    if (!Array.isArray(l) || l.length !== 3) { err(`quizlet-lures: ${id} needs exactly 3 wrong options`); continue; }
+    if (l.some((x) => typeof x !== 'string' || !x.trim() || x !== x.trim())) err(`quizlet-lures: ${id} has an empty or untrimmed option`);
+    if (new Set([q.def, ...l]).size !== 4) err(`quizlet-lures: ${id} repeats an option or its own definition`);
+  }
 
   // ---------- stats ----------
   const tally = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});

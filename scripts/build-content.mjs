@@ -14,6 +14,8 @@ const flash = list('content/flash').flatMap((f) => rd(`content/flash/${f}`));
 const quizlet = list('content/quizlet').flatMap((f) => rd(`content/quizlet/${f}`)); // kept in set order (distractors come from nearby cards)
 // Cards that could answer each other share a `same` key, so neither is offered as a wrong option for the other.
 const same = new Map((fs.existsSync(path.join(ROOT, 'content/quizlet-apart.json')) ? rd('content/quizlet-apart.json').groups : []).flatMap((g) => g.map((id) => [id, g[0]])));
+// Hand-written wrong options for cards the set can't supply fair ones for (acronyms, "which of these" questions).
+const lures = fs.existsSync(path.join(ROOT, 'content/quizlet-lures.json')) ? rd('content/quizlet-lures.json').lures : {};
 const bp = rd('content/blueprint.json');
 const refs = rd('content/references.json').refs;
 
@@ -51,7 +53,7 @@ const body = {
   cards: cards.map(({ _file, body, ...c }) => ({ ...c, body: paragraphs(body) })),
   refs: refOut,
   ...(flash.length ? { flash: flash.map(({ _file, ...f }) => f) } : {}),
-  ...(quizlet.length ? { quizlet: quizlet.map(({ id, term, def }) => ({ id, term, def, ...(same.has(id) ? { same: same.get(id) } : {}) })) } : {}),
+  ...(quizlet.length ? { quizlet: quizlet.map(({ id, term, def }) => ({ id, term, def, ...(same.has(id) ? { same: same.get(id) } : {}), ...(lures[id] ? { lures: lures[id] } : {}) })) } : {}),
 };
 const json = JSON.stringify(body);
 const version = crypto.createHash('sha256').update(json).digest('hex').slice(0, 12);
