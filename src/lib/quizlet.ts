@@ -12,6 +12,8 @@ export const boldRuns = (text: string): [string, boolean][] =>
 
 /** The text without its whole-line **notes** (a note would mark the answer). */
 export const withoutNotes = (text: string) => text.split('\n').filter((l) => !NOTE.test(l.trim())).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+/** As shown before answering: no notes, and no stray unpaired "**" (only the author's own card has one). */
+const plain = (text: string) => { const t = withoutNotes(text); return (t.match(/\*\*/g) ?? []).length % 2 ? t.replace(/\s*\*\*\s*$/, '').trim() : t; };
 
 const WORD_N: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
 /** The count a term names ("the 4 stages", "six tenets", "5R's"), or 0. Years, versions and test names (ACSI-28) aren't counts. */
@@ -75,7 +77,7 @@ function spells(term: string, text: string): boolean {
 const tidy = (lines: string[]) => lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 /** What a card's definition shows before it's answered: no notes, and no line that just spells out the term's acronym ("(Individual zones of optimal functioning)"). */
 function shownDef(q: QuizletCard): string {
-  const text = withoutNotes(q.def);
+  const text = plain(q.def);
   if (q.lures) return text; // hand-written options spell the same letters
   return tidy(text.split('\n').filter((l) => !(l.length < 60 && spells(q.term, l))));
 }
@@ -116,8 +118,8 @@ export function formOf(term: string, items = 0): string {
   const q = t.replace(/^according to [^,?]*,\s*/, '');
   return /^((what|which)\s+(\w+\s+)?(are|were|do)\b|which\s+\w+s\b|list\b)/.test(q) ? 'many' : 'one';
 }
-/** A term shown as an option: a name loses a trailing "?" (some are typed with one) and a question starts with a capital, so neither gives anything away. */
-export const termText = (term: string) => (QWORD.test(term.trim()) ? term[0].toUpperCase() + term.slice(1) : term.replace(/\s*\?$/, ''));
+/** A term shown as an option: it starts with a capital and a name loses a trailing "?" (the author typed some each way), so neither gives anything away. */
+export const termText = (term: string) => { const t = QWORD.test(term.trim()) ? term : term.replace(/\s*\?$/, ''); return t[0].toUpperCase() + t.slice(1); };
 
 interface Feat { q: QuizletCard; i: number; shown: string; n: number; len: number; dash: boolean; lead: boolean; tw: string[]; dw: string[]; aw: string[]; lines: string[][]; form: string; echo: boolean }
 interface Index { feats: Map<string, Feat>; idf: (w: string) => number }
@@ -186,7 +188,7 @@ export function withChoices(bank: Bank, f: Flash, rand = Math.random): Flash {
   const sim = (x: readonly string[], y: readonly string[]) => { let s = 0; for (const w of x) if (has(y, w)) s += idf(w); return s; };
   const near = (c: Feat) => (a.q.topic && c.q.topic === a.q.topic ? 2.5 : 0) + 1.5 / (1 + Math.abs(c.i - a.i) / 6) + 0.4 * sim(a.aw, c.aw);
   const others = [...feats.values()].filter((c) => c.q.id !== me.id && !(me.same && c.q.same === me.same) && !me.apart?.includes(c.q.id) && !c.q.apart?.includes(me.id) && !kin(a, c));
-  if (me.lures) return { ...f, options: [me.def, ...me.lures], before: { options: unshared([a.shown, ...me.lures.map(withoutNotes)]) } };
+  if (me.lures) return { ...f, options: [me.def, ...me.lures], before: { options: unshared([a.shown, ...me.lures.map(plain)]) } };
 
   const back = rand() < 0.5; // drawn every time, so a card's chances don't depend on what else it could do
   if (!spells(me.term, a.shown)) {

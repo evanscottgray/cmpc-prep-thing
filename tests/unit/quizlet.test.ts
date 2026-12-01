@@ -163,7 +163,7 @@ describe('Quizlet cards: asked either way', () => {
   it('a term the definition repeats is asked the other way, with the options\' words blanked until answered', () => {
     for (const f of showings('qz-009')) { // reversal theory: "…these SHIFTS are called reversals."
       expect(f.ask).toBe('term');
-      expect(f.options![0]).toBe('reversal theory');
+      expect(f.options![0]).toBe('Reversal theory'); // options start with a capital
       expect(before(f).prompt).not.toMatch(/reversal/i);
     }
     const f = shown('qz-092', 1); // "what is cronbach's alpha?": "…is called Cronbach's alpha."
