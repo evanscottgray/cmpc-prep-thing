@@ -3,7 +3,7 @@ import type { Flash, FlashPool, KgId, SrsEntry } from '../types';
 import { ctx } from '../ctx';
 import { navigate } from '../router';
 import { plural } from '../lib/dates';
-import { buildRound, flashBank, flashCounts, gradeFlash, isAheadNow, isQuizlet, isRight, optionOrder, roundStamp, withChoices } from '../lib/flash';
+import { boldRuns, buildRound, flashBank, flashCounts, gradeFlash, isAheadNow, isQuizlet, isRight, optionOrder, roundStamp, withChoices } from '../lib/flash';
 import { isLight, plan } from '../lib/plan';
 import { Meter, Page, Seg } from '../ui/bits';
 import { Modal } from '../ui/dialog';
@@ -18,7 +18,7 @@ const NAME: Record<FlashPool, string> = { facts: 'Flash drill', quizlet: 'Quizle
 const NOUN: Record<FlashPool, string> = { facts: 'fact', quizlet: 'card' };
 
 /** A Quizlet definition as its author typed it: line breaks kept (by CSS), **emphasis** in bold. */
-const Typed = ({ text }: { text: string }) => <>{text.split('**').map((t, i) => (i % 2 ? <strong>{t}</strong> : t))}</>;
+const Typed = ({ text }: { text: string }) => <>{boldRuns(text).map(([t, b]) => (b ? <strong>{t}</strong> : t))}</>;
 
 /** Size and topic for a round, from Study. Today starts a mixed round of 10 directly. */
 export function FlashSetup({ onClose, pool = 'facts' }: { onClose: () => void; pool?: FlashPool }) {

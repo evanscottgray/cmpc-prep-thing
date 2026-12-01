@@ -23,6 +23,10 @@ function quizletFacts(bank: Bank): Flash[] {
   return v;
 }
 
+/** A Quizlet definition split into plain and bold runs: only paired `**…**` is bold; a lone `**` stays as typed. */
+export const boldRuns = (text: string): [string, boolean][] =>
+  text.split(/(\*\*[\s\S]+?\*\*)/).filter(Boolean).map((t) => (/^\*\*[\s\S]+\*\*$/.test(t) ? [t.slice(2, -2), true] : [t, false]));
+
 const NEAR = 12; // the set runs topic by topic, so nearby cards make plausible wrong options
 /**
  * A Quizlet card ready to show: its definition (option 0) and three others, drawn from the nearest cards in the set

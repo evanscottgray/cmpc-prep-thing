@@ -62,6 +62,8 @@ test('Quizlet cards: their own pool and progress, pick the definition, line brea
   await go(page, 'study');
   await expect(page.getByRole('button', { name: /Flash drill/ })).toContainText('New');
   await expect(page.getByRole('button', { name: /Quizlet cards/ })).not.toContainText('New');
+  await go(page, 'progress'); // shown even with no exam questions or flash facts answered yet
+  await expect(page.locator('.stat', { hasText: 'Quizlet cards practised' })).toContainText('2/185');
 });
 
 test('a typed list keeps its line breaks, and its **note** shows in bold', async ({ page }) => {

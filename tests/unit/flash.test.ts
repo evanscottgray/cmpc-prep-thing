@@ -3,7 +3,7 @@ import { ctx } from '../../src/ctx';
 import { localKv, memoryKv, type Kv } from '../../src/lib/db';
 import { Store, cleanFlash, emptyState, loadState } from '../../src/lib/store';
 import { makeBackup, parseBackup, summarize } from '../../src/lib/backup';
-import { buildRound, flashBank, flashCounts, gradeFlash, isAheadNow, roundStamp, withChoices } from '../../src/lib/flash';
+import { boldRuns, buildRound, flashBank, flashCounts, gradeFlash, isAheadNow, roundStamp, withChoices } from '../../src/lib/flash';
 import { rng } from '../../src/lib/rng';
 import { studyDays } from '../../src/lib/streak';
 import { addDays, ymd } from '../../src/lib/dates';
@@ -225,6 +225,7 @@ describe('Quizlet pool', () => {
     const qz = flashBank(bank, 'quizlet');
     expect(qz.map((f) => f.id)).toEqual(set.map((q) => q.id));
     expect(qz[184]).toMatchObject({ id: 'qz-185', prompt: "Chelladurai's model of leadership", type: 'mc', answer: 0 });
+    expect(set[101].def.split('\n')).toHaveLength(5); // Wingate: five stages, one per line, as printed
     expect(set[184].def).toBe('suggests that effective leadership in sports depends on the congruence between three types of leader behavior:\n\nRequired\nActual\nPreferred');
   });
   it('is counted and drilled apart from the flash facts', () => {
@@ -255,6 +256,12 @@ describe('Quizlet pool', () => {
     expect(seen.some((o) => o.includes(next))).toBe(false);
     expect(seen.some((o) => o.includes(near))).toBe(true); // other neighbours do come up
     expect(withChoices(bank, FLASH[0])).toBe(FLASH[0]); // flash facts keep their written options
+  });
+  it('shows paired **notes** in bold and leaves a lone ** as typed', () => {
+    expect(boldRuns('a\n\n**b c**')).toEqual([['a\n\n', false], ['b c', true]]);
+    const lone = set.find((q) => q.id === 'qz-135')!.def; // ends "…informal observation **"
+    expect(boldRuns(lone).map(([t]) => t).join('')).toBe(lone);
+    expect(boldRuns(lone).some(([, b]) => b)).toBe(false);
   });
 });
 

@@ -147,7 +147,7 @@ export function Progress() {
       </div>
 
       <div>
-      {(any || fc.practiced > 0) && (
+      {(any || fc.practiced > 0 || qc.practiced > 0) && (
         <div class="section">
           <h2>Pacing and coverage</h2>
           <div class="card stat-grid">
