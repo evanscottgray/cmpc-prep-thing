@@ -5,7 +5,6 @@ import { go, onboard, shot } from './helpers';
 type Q = { id: string; term: string; def: string };
 const flat = (s: string) => s.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 const bankCards = (page: Page): Promise<Q[]> => page.evaluate(async () => (await (await fetch('./data/bank.json')).json()).quizlet);
-const shownDef = (d: string) => flat(d.split('\n').filter((l) => !/^\*\*[\s\S]*\*\*$/.test(l.trim())).join('\n')); // notes are left out until answered
 const wordsOf = (s: string) => new Set(s.toLowerCase().match(/[a-z]{4,}/g) ?? []);
 /**
  * Answers the card showing, rightly or wrongly on purpose (the key is read from the bank), whichever way round it's
@@ -15,19 +14,22 @@ async function answerCard(page: Page, how: 'right' | 'wrong') {
   const cards = await bankCards(page);
   const prompt = await page.locator('#flash-prompt').innerText();
   const opts = page.locator('.flash-opt');
-  await expect(opts).toHaveCount(4);
+  await expect(opts.first()).toBeVisible();
+  const n = await opts.count();
+  expect(n).toBeGreaterThanOrEqual(2); // four, or two for a question naming its two choices
   const texts = (await page.locator('.flash-opt .otext').allInnerTexts()).map((t) => flat(t.replace(/^[A-D]\.\s*/, ''))); // less the letter read to screen readers
   let k: number;
   if (!(await page.locator('#flash-prompt.flash-def').count())) { // a term, and four definitions
     const q = cards.find((x) => x.term === prompt)!;
-    k = texts.findIndex((t) => t === shownDef(q.def));
+    const full = flat(q.def); // shown less its notes (and any acronym line) until answered: the longest option that's part of it
+    k = texts.reduce((b, t, i) => (full.includes(t) && (b < 0 || t.length > texts[b].length) ? i : b), -1);
   } else { // the option whose card's definition shares the most words with what's shown
     const seen = wordsOf(prompt);
     const score = texts.map((t) => { const q = cards.find((x) => x.term.replace(/\s*\?$/, '') === t || x.term === t); return q ? [...wordsOf(q.def)].filter((w) => seen.has(w)).length : -1; });
     k = score.indexOf(Math.max(...score));
   }
   expect(k, `the answer to "${prompt.slice(0, 60)}" is offered`).toBeGreaterThanOrEqual(0);
-  await opts.nth(how === 'right' ? k : (k + 1) % 4).click();
+  await opts.nth(how === 'right' ? k : (k + 1) % n).click();
   await expect(page.locator('#flash-verdict')).toBeVisible();
   await expect(opts.nth(k)).toHaveClass(/is-correct/);
   return 'ABCD'[k];
@@ -113,14 +115,14 @@ test('asked the other way round: the definition with its term blanked, four term
   const prompt = page.locator('#flash-prompt');
   await expect(prompt).toContainText('these SHIFTS are called');
   await expect(prompt).not.toContainText('reversals');
-  await expect(prompt.locator('.blank')).toHaveCount(1);
+  expect(await prompt.locator('.blank').count()).toBeGreaterThanOrEqual(1); // its term's word, and any other option's
   await expect(prompt).toHaveCSS('white-space', 'pre-line');
   await expect(page.locator('.flash-opt')).toHaveCount(4);
   await expect(page.locator('.flash-opt', { hasText: 'reversal theory' })).toHaveCount(1);
   await shot(page, '74-quizlet-pick-term');
   await page.locator('.flash-opt', { hasText: 'reversal theory' }).click();
   await expect(page.locator('#flash-verdict')).toContainText('Correct');
-  await expect(prompt.locator('mark.filled')).toHaveText('reversals');
+  await expect(prompt.locator('mark.filled', { hasText: /^reversals$/ })).toHaveCount(1);
   await expect(prompt.locator('.blank')).toHaveCount(0);
   await shot(page, '75-quizlet-pick-term-verdict');
 });

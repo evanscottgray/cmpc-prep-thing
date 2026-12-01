@@ -1,15 +1,18 @@
 {
- "note": "Hand-written wrong options for Quizlet cards whose answer the set's other definitions can't hide: acronyms and lettered lists (the answer is the only option spelling the letters), and questions that name or imply their choices. Each is plainly wrong to someone who knows the card. In list options each wrong option shares as many items with each other option as the answer does, so the answer isn't the one most like the rest. The cards themselves stay as their author wrote them.",
+ "note": "Hand-written wrong options for Quizlet cards whose answer the set's other definitions can't hide: acronyms and lettered lists (the answer is the only option spelling the letters), sequences (the same steps in other orders), questions that name or imply their choices, and lists or comparisons the set has no look-alikes for. Each is plainly wrong to someone who knows the card. Where wrong options are built from the answer's own items, each shares as many with each other option as the answer does, so the answer isn't the one most like the rest. A question that names two choices offers just those two. The cards themselves stay as their author wrote them.",
  "lures": {
   "qz-028": [
-   "history of stressors",
    "personality",
-   "coping resources"
+   "coping resources",
+   "stress-management interventions"
   ],
   "qz-036": [
-   "stage models",
-   "both have equal empirical support",
-   "neither has been tested empirically"
+   "stage models"
+  ],
+  "qz-040": [
+   "when they have been medically cleared, whatever their psychological state. Additionally, when their strength and range of motion are back to pre-injury levels for a safe return to sport.",
+   "when they can train at full intensity without pain for two weeks. Additionally, when their coach and medical staff agree the timing is right for a return to sport.",
+   "when they no longer think about the injury at all. Additionally, when they have rebuilt the fitness they lost, so nothing physical could impede a return to sport."
   ],
   "qz-048": [
    "Rational Emotive Behavior Therapy (Ellis)\n- activating agent (A) -> irrational Belief (B) -> Cognitions (C) -> Defusion (D) -> Evaluation (E)",
@@ -26,6 +29,16 @@
    "Planning\nAcceptance\nCollaboration\nEngagement",
    "Planning\nAutonomy\nCompassion\nEducation"
   ],
+  "qz-057": [
+   "engaging\nexploring\nresolving\ncommitting",
+   "assessing\nfocusing\nresolving\nmaintaining",
+   "assessing\nexploring\nevoking\nreflecting"
+  ],
+  "qz-071": [
+   "personal factors -> team factors -> leadership factors -> environmental factors",
+   "team factors -> leadership factors -> environmental factors -> personal factors",
+   "leadership factors -> environmental factors -> personal factors -> team factors"
+  ],
   "qz-076": [
    "Competence\nCommunication\nCohesion\nCloseness",
    "Commitment\nConfidence\nCohesion\nConsistency",
@@ -35,6 +48,11 @@
    "confidence",
    "connection",
    "character"
+  ],
+  "qz-096": [
+   "consultant evaluation form\nprofile of mood states",
+   "test of performance strategies\nsession rating scale",
+   "test of performance strategies\nprofile of mood states"
   ],
   "qz-101": [
    "Reach\nEngagement\nAccess\nImpact\nMonitoring",
@@ -46,6 +64,11 @@
    "1. Perceptual Stage\n2. Associative Stage\n3. Refinement Stage\n\na three stage model that explains skill acquisition",
    "1. Perceptual Stage\n2. Motor Stage\n3. Autonomous Stage\n\na three stage model that explains skill acquisition"
   ],
+  "qz-133": [
+   "the observer has to rely on the athlete's own self-report",
+   "observation can only be done in a lab, away from the athlete's sport",
+   "athletes must fill in long questionnaires before they can be observed"
+  ],
   "qz-137": [
    "coping with adversity\nperforming under fatigue\nimagery/mental rehearsal\nconcentration\nemotional control\nteam cohesion\nleadership",
    "coping with injury\npeaking under pressure\nimagery/mental rehearsal\nself-talk\nfreedom from worry\nteam cohesion\nrelaxation",
@@ -54,12 +77,17 @@
   "qz-138": [
    "test of performance strategies that looks at the following in performance and competition:\n\ngoal setting\ncoachability\nconfidence\nimagery\nfreedom from worry\ncoping with adversity\nsomatic anxiety\ncognitive anxiety",
    "test of performance strategies that looks at the following in performance and competition:\n\nconcentration\nautomaticity\nconfidence\npeaking under pressure\nactivation\ncoping with adversity\nmotivation\nleadership",
-   "test of performance strategies that looks at the following in performance and competition:\n\nconcentration\ncoachability\nemotional control\npeaking under pressure\nfreedom from worry\nself-talk\nteam cohesion\nattentional focus"
+   "test of performance strategies that looks at the following in performance and competition:\n\nconcentration\ncoachability\nemotional control\npeaking under pressure\nfreedom from worry\nself-talk\nteam cohesion\nmental toughness"
+  ],
+  "qz-140": [
+   "a model that helps understand and adapt coaching communication styles to different personality types, ultimately enhancing performance and team dynamics\n\nfocus is on observable behaviors related to dominance, independence, sociability, and cooperation, rather than personality traits",
+   "a model that helps understand and adapt coaching communication styles to different personality types, ultimately enhancing performance and team dynamics\n\nfocus is on observable behaviors related to decisiveness, influence, sociability, and competitiveness, rather than personality traits",
+   "a model that helps understand and adapt coaching communication styles to different personality types, ultimately enhancing performance and team dynamics\n\nfocus is on observable behaviors related to decisiveness, independence, steadiness, and composure, rather than personality traits"
   ],
   "qz-142": [
-   "the thinker\nthe supporter\nthe achiever\nthe rebel\nthe dreamer\nthe influencer",
+   "the thinker\nthe supporter\nthe achiever\nthe rebel\nthe visionary\nthe influencer",
    "the analyzer\nthe harmonizer\nthe achiever\nthe challenger\nthe imaginer\nthe influencer",
-   "the analyzer\nthe supporter\nthe persister\nthe challenger\nthe dreamer\nthe promoter"
+   "the analyzer\nthe supporter\nthe persister\nthe challenger\nthe visionary\nthe promoter"
   ],
   "qz-144": [
    "Athlete intelligence quotient\n\nmeasures athletes emotional intelligence",
@@ -76,14 +104,34 @@
    "Assess, Care, Engage suicide intervention\n\nThe ARMY's only suicide intervention program",
    "Assess, Connect, Escort suicide intervention\n\nThe ARMY's only suicide intervention program"
   ],
+  "qz-149": [
+   "forming, conflicting, conforming, transforming, closing",
+   "orienting, storming, conforming, achieving, dissolving",
+   "orienting, conflicting, norming, producing, reforming"
+  ],
+  "qz-152": [
+   "peak performance refers to reaching the highest level of ability and achieving exceptional results in a specific domain\n\nflow is a mental state of complete absorption and focused attention in an activity, characterized by a deep sense of energized focus, full involvement, and enjoyment\n\nmain distinctions - peak performance is focused more on outcomes, while flow is process oriented; flow can be mental or physical, while peak performance is mental; peak performance can be a path to flow but flow does not DEPEND on peak performance.",
+   "peak performance refers to reaching the highest level of ability and achieving exceptional results in a specific domain\n\nflow is a mental state of complete absorption and focused attention in an activity, characterized by a deep sense of energized focus, full involvement, and enjoyment\n\nmain distinctions - flow is focused more on outcomes, while peak performance is process oriented; peak performance can be mental or physical, while flow is mental; peak performance can be a path to flow but flow does not DEPEND on peak performance.",
+   "peak performance refers to reaching the highest level of ability and achieving exceptional results in a specific domain\n\nflow is a mental state of complete absorption and focused attention in an activity, characterized by a deep sense of energized focus, full involvement, and enjoyment\n\nmain distinctions - flow is focused more on outcomes, while peak performance is process oriented; flow can be mental or physical, while peak performance is mental; flow can be a path to peak performance but peak performance does not DEPEND on flow state."
+  ],
   "qz-159": [
    "Transactional Leadership",
    "Authentic Leadership",
    "Democratic Leadership"
   ],
+  "qz-170": [
+   "on field: task leader (tactical) & emotional leader\n\noff field: cultural leader (sets team norms) & academic leader (study habits, school)",
+   "on field: technical leader (skill demonstrations) & motivational leader\n\noff field: cultural leader (sets team norms) & community leader (outreach, charity)",
+   "on field: technical leader (skill demonstrations) & emotional leader\n\noff field: social leader (curates atmosphere) & logistics leader (travel, scheduling)"
+  ],
+  "qz-175": [
+   "Leader development:\nConcentrates on leader-follower development\n\nLeadership development:\nDevelops, maintains, & enhances individual leader attributes\nLeadership as social exchange\nInterpersonal competence",
+   "Leader development:\nLeadership as social exchange\n\nLeadership development:\nDevelops, maintains, & enhances individual leader attributes\nConcentrates on leader-follower development\nInterpersonal competence",
+   "Leader development:\nInterpersonal competence\n\nLeadership development:\nDevelops, maintains, & enhances individual leader attributes\nConcentrates on leader-follower development\nLeadership as social exchange"
+  ],
   "qz-178": [
-   "reflecting\nrecognizing\nreinforcing\nreviewing\nrecruiting",
-   "relating\nrepresenting\nreinforcing\nresponding\nreframing",
+   "reflecting\nrecognizing\nrallying\nreviewing\nrecruiting",
+   "relating\nrepresenting\nrallying\nresponding\nreframing",
    "relating\nrecognizing\nrealizing\nrewarding\nregulating"
   ]
  }

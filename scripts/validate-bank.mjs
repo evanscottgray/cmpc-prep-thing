@@ -427,9 +427,10 @@ if (flashArg) {
   for (const [id, l] of Object.entries(lures)) {
     const q = quizlet.find((x) => x.id === id);
     if (!q) { err(`quizlet-lures: unknown id ${id}`); continue; }
-    if (!Array.isArray(l) || l.length !== 3) { err(`quizlet-lures: ${id} needs exactly 3 wrong options`); continue; }
+    if (!Array.isArray(l) || l.length < 1 || l.length > 3) { err(`quizlet-lures: ${id} needs 1 to 3 wrong options`); continue; }
     if (l.some((x) => typeof x !== 'string' || !x.trim() || x !== x.trim())) err(`quizlet-lures: ${id} has an empty or untrimmed option`);
-    if (new Set([q.def, ...l]).size !== 4) err(`quizlet-lures: ${id} repeats an option or its own definition`);
+    const plain = (t) => t.split('\n').filter((x) => !/^\*\*[\s\S]*\*\*$/.test(x.trim())).join('\n').replace(/\n{3,}/g, '\n\n').trim(); // as shown before answering
+    if (new Set([q.def, ...l]).size !== l.length + 1 || new Set([plain(q.def), ...l.map(plain)]).size !== l.length + 1) err(`quizlet-lures: ${id} repeats an option or its own definition`);
   }
 
   // ---------- stats ----------

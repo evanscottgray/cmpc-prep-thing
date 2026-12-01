@@ -16,7 +16,8 @@ export interface Card {
 export interface Flash {
   id: string; kg?: KgId; card: string; type: 'mc' | 'tf'; prompt: string; // kg: absent for a Quizlet card
   options?: string[]; answer: number | boolean; correction?: string; explain: string; refs: string[];
-  ask?: 'term' | 'question'; hide?: string[]; // a Quizlet card shown definition first: pick its term (or question); `hide` stems are blanked in it until answered
+  ask?: 'term' | 'question'; hide?: string[]; // a Quizlet card shown definition first: pick its term (or question); `hide` words are blanked in it until answered
+  before?: { prompt?: string; options?: string[] }; // a Quizlet card's text until it's answered (notes held back), where it differs
 }
 /** A term card from a shared Quizlet set, kept as its author wrote it (drilled as a separate pool). */
 export interface QuizletCard { id: string; term: string; def: string; same?: string; lures?: string[] } // same: cards that could answer each other share it; lures: hand-written wrong options
