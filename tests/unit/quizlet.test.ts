@@ -140,6 +140,10 @@ describe('Quizlet cards: asked either way', () => {
       const o = f.options!;
       expect(o.length).toBe(q.lures ? q.lures.length + 1 : 4);
       expect(new Set(o).size).toBe(o.length);
+      const seen = before(f).options; // and different as shown before answering, none empty
+      expect(new Set(seen).size, `${q.id} shows the same option twice`).toBe(o.length);
+      expect(seen.every((x) => x.trim().length > 0)).toBe(true);
+      for (const x of o.slice(1)) { const c = set.find((y) => (f.ask ? termText(y.term) : y.def) === x); if (c) expect(q.apart?.includes(c.id) ?? false, `${q.id} offered ${c.id}`).toBe(false); }
       if (f.ask) {
         terms++;
         expect(f.prompt).toBe(q.def);
@@ -165,7 +169,7 @@ describe('Quizlet cards: asked either way', () => {
     const f = shown('qz-092', 1); // "what is cronbach's alpha?": "…is called Cronbach's alpha."
     expect(f.ask).toBe('question');
     expect(before(f).prompt).not.toMatch(/cronbach|alpha/i);
-    for (const g of showings('qz-093')) if (g.ask) expect(g.options!.every((o) => /\bvs?\b/.test(o))).toBe(true); // comparisons against comparisons
+    for (const g of showings('qz-122').filter((x) => x.ask)) expect(g.options!.map((o) => card(set.find((x) => termText(x.term) === o)!.id).topic)).toEqual(Array(4).fill('memory and learning')); // options from its own section
     // A word from a wrong option's term is blanked too, so a word left showing rules nothing out.
     for (const g of showings('qz-158').filter((x) => x.ask)) expect(CUES.shows(g, before(g))).toBeNull();
   });
@@ -194,7 +198,7 @@ describe('Quizlet cards: asked either way', () => {
       askedCount('CSAI-2 (Competitive state anxiety inventory -2)'), askedCount('what are 2 aspects of mindfulness training according to Bishop (2004)'),
       askedCount("explain the cognitive stage of Fitts and Posner's 3-stage model")]).toEqual([4, 6, 7, 0, 2, 0]);
     expect(['qz-011', 'qz-149', 'qz-139', 'qz-050', 'qz-107', 'qz-177', 'qz-003'].map((id) => itemCount(withoutNotes(card(id).def)))).toEqual([6, 5, 3, 6, 1, 3, 3]);
-    expect([same('catastrophe', 'catastrophic'), same('evaluating', 'evaluation'), same('competitive', 'competence'), same('posit', 'positive'), same('transference', 'countertransference'), stem("athlete's"), stem('stress'), stem('injuries')]).toEqual([true, true, false, false, true, 'athlete', 'stress', 'injury']);
+    expect([same('catastrophe', 'catastrophic'), same('evaluating', 'evaluation'), same('competitive', 'competence'), same('posit', 'positive'), same('transference', 'countertransference'), same('ability', 'reliability'), stem("athlete's"), stem('stress'), stem('injuries')]).toEqual([true, true, false, false, true, false, 'athlete', 'stress', 'injury']);
     expect([formOf('reliability vs validity?'), formOf('according to Brewer and Redmond (2017) when are athletes able to return to sport?'), formOf('which interventions have solid roots?'), formOf('what are the 4 stages of X?', 4), formOf('what are the 4 stages of X?', 2)]).toEqual(['pair', 'when', 'many', 'asks 4', 'many']);
   });
 });

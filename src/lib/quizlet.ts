@@ -44,13 +44,15 @@ export const stem = (w: string) => {
   return s.length > 4 && s.endsWith('ies') ? `${s.slice(0, -3)}y` : s.length > 3 && /[^s]s$/.test(s) ? s.slice(0, -1) : s;
 };
 /**
- * Two words match when equal, when one ends with the other ("countertransference", "transference"), or when they share
- * a start of 5 letters or more covering most of both ("catastrophe" and "catastrophic"; not "posit" and "positive").
+ * Two words match when equal, when one is the other with a prefix ("countertransference", "amotivation", "reinjury"),
+ * or when they share a start of 5 letters or more covering most of both ("catastrophe" and "catastrophic"; not "posit"
+ * and "positive", nor "ability" and "reliability").
  */
+const PREFIX = /^(a|bio|counter|dis|dys|in|inter|intra|ir|non|para|pre|psycho|re|sub|trans|un)$/;
 export function same(a: string, b: string): boolean {
   if (a === b) return true;
   const [s, l] = a.length < b.length ? [a, b] : [b, a];
-  if (s.length >= 6 && l.endsWith(s)) return true;
+  if (s.length >= 5 && l.endsWith(s) && PREFIX.test(l.slice(0, l.length - s.length))) return true;
   let p = 0; while (p < s.length && a[p] === b[p]) p++;
   return p >= 5 && p >= 0.75 * s.length && p >= 0.65 * l.length;
 }
@@ -77,10 +79,22 @@ function shownDef(q: QuizletCard): string {
   if (q.lures) return text; // hand-written options spell the same letters
   return tidy(text.split('\n').filter((l) => !(l.length < 60 && spells(q.term, l))));
 }
-/** Options less the lines they all share (a lead-in, a shared definition), which say nothing about which is right; a short heading ("Leader development:") stays. */
+/**
+ * Options less the lines they all share at the start or the end (a lead-in, a shared definition, a closing line), which
+ * say nothing about which is right. Lines shared in the middle, or moved between sections, stay; so does a short heading
+ * ("Leader development:").
+ */
 function unshared(opts: string[]): string[] {
-  const shared = (l: string) => l.trim() && !(l.length < 30 && /:$/.test(l.trim())) && opts.every((o) => o.split('\n').some((x) => x.trim() === l.trim()));
-  return opts.map((o) => tidy(o.split('\n').filter((l) => !shared(l))));
+  const rows = opts.map((o) => o.split('\n').map((l) => l.trim()));
+  const heading = (l: string) => l.length < 30 && /:$/.test(l);
+  const run = (at: (r: string[], i: number) => string | undefined) => {
+    let n = 0;
+    while (rows.every((r) => n < r.length - 1 && at(r, n) === at(rows[0], n))) n++;
+    return n;
+  };
+  const head = run((r, i) => r[i]);
+  const tail = run((r, i) => r[r.length - 1 - i]);
+  return rows.map((r) => tidy(r.filter((l, i) => !(l && !heading(l) && (i < head || i >= r.length - tail)))));
 }
 
 /**
@@ -102,10 +116,10 @@ export function formOf(term: string, items = 0): string {
   const q = t.replace(/^according to [^,?]*,\s*/, '');
   return /^((what|which)\s+(\w+\s+)?(are|were|do)\b|which\s+\w+s\b|list\b)/.test(q) ? 'many' : 'one';
 }
-/** A term shown as an option: a name loses a trailing "?" (some are typed with one), so that mark gives nothing away. */
-export const termText = (term: string) => (QWORD.test(term.trim()) ? term : term.replace(/\s*\?$/, ''));
+/** A term shown as an option: a name loses a trailing "?" (some are typed with one) and a question starts with a capital, so neither gives anything away. */
+export const termText = (term: string) => (QWORD.test(term.trim()) ? term[0].toUpperCase() + term.slice(1) : term.replace(/\s*\?$/, ''));
 
-interface Feat { q: QuizletCard; i: number; shown: string; n: number; len: number; dash: boolean; tw: string[]; dw: string[]; aw: string[]; lines: string[][]; form: string; echo: boolean }
+interface Feat { q: QuizletCard; i: number; shown: string; n: number; len: number; dash: boolean; lead: boolean; tw: string[]; dw: string[]; aw: string[]; lines: string[][]; form: string; echo: boolean }
 interface Index { feats: Map<string, Feat>; idf: (w: string) => number }
 const index = new WeakMap<Bank, Index>();
 function indexOf(bank: Bank): Index {
@@ -116,7 +130,7 @@ function indexOf(bank: Bank): Index {
       const shown = shownDef(q);
       const n = itemCount(shown);
       const tw = words(q.term); const dw = words(shown);
-      return [q.id, { q, i, shown, n, len: shown.length, dash: /^-/m.test(shown), tw, dw, aw: [...new Set([...tw, ...dw])], lines: shown.split('\n').map(words).filter((l) => l.length), form: formOf(q.term, n), echo: tw.some((w) => has(dw, w)) }];
+      return [q.id, { q, i, shown, n, len: shown.length, dash: /^-/m.test(shown), lead: /:$/m.test(shown), tw, dw, aw: [...new Set([...tw, ...dw])], lines: shown.split('\n').map(words).filter((l) => l.length), form: formOf(q.term, n), echo: tw.some((w) => has(dw, w)) }];
     }));
     const df = new Map<string, number>();
     for (const f of feats.values()) for (const w of f.aw) df.set(w, (df.get(w) ?? 0) + 1);
@@ -154,15 +168,14 @@ function draw(cands: Feat[], fit: (c: Feat) => number, rand: () => number, k = 3
   return out;
 }
 
-const TOPIC = 2.5; // the third-best option asked the other way round must fit about as well as a card in the same section (another topic is a giveaway)
 /**
  * A Quizlet card ready to show. Asked as written, it offers four definitions: its own and three that look like it
  * (as many items when the term asks for a count, a list for a list, about as long) from cards on its topic (its section
  * of the set, shared words, nearness) that can't also answer it. A card with hand-written wrong options (`lures`: acronyms,
  * lettered lists, "which of these" questions) uses those, and their answers are never offered elsewhere, where they'd
  * become familiar. A card can instead be asked the other way round (`ask`): its definition, and four terms phrased
- * alike, with the words of the four terms blanked out of the definition (`hide`) until it's answered. A definition that
- * repeats its term is asked that way whenever three related options fit; the rest half the time, when three on its topic fit.
+ * alike from its own section of the set, with the words of the four terms blanked out of the definition (`hide`) until
+ * it's answered. A definition that repeats its term is asked that way whenever it can be; the rest half the time.
  * `before` is what's shown until the card is answered. Other facts come back unchanged.
  */
 export function withChoices(bank: Bank, f: Flash, rand = Math.random): Flash {
@@ -172,20 +185,19 @@ export function withChoices(bank: Bank, f: Flash, rand = Math.random): Flash {
   const me = a.q;
   const sim = (x: readonly string[], y: readonly string[]) => { let s = 0; for (const w of x) if (has(y, w)) s += idf(w); return s; };
   const near = (c: Feat) => (a.q.topic && c.q.topic === a.q.topic ? 2.5 : 0) + 1.5 / (1 + Math.abs(c.i - a.i) / 6) + 0.4 * sim(a.aw, c.aw);
-  const others = [...feats.values()].filter((c) => c.q.id !== me.id && !(me.same && c.q.same === me.same) && !kin(a, c));
+  const others = [...feats.values()].filter((c) => c.q.id !== me.id && !(me.same && c.q.same === me.same) && !me.apart?.includes(c.q.id) && !c.q.apart?.includes(me.id) && !kin(a, c));
   if (me.lures) return { ...f, options: [me.def, ...me.lures], before: { options: unshared([a.shown, ...me.lures.map(withoutNotes)]) } };
 
   const back = rand() < 0.5; // drawn every time, so a card's chances don't depend on what else it could do
   if (!spells(me.term, a.shown)) {
-    // a hand-written card's term is phrased oddly ("What does OARS stand for…?"), so it's offered only among comparisons
-    const alike = others.filter((c) => c.form === a.form && c.q.term !== me.term && (!c.q.lures || a.form === 'pair') && !spells(c.q.term, a.shown));
-    const third = alike.map(near).sort((x, y) => y - x)[2] ?? -Infinity;
-    if (alike.length >= 3 && (a.form === 'pair' || third >= (a.echo ? TOPIC - 1 : TOPIC)) && (a.echo || back)) { // comparisons span topics
+    // phrased alike and from its own section (a term on another topic is a giveaway); a hand-written card's term is phrased oddly ("What does OARS stand for…?")
+    const alike = others.filter((c) => c.form === a.form && c.q.topic === me.topic && c.q.term !== me.term && !c.q.lures && !spells(c.q.term, a.shown));
+    if (alike.length >= 3 && (a.echo || back)) {
       const seen = words(a.shown);
       const echoed = a.tw.filter((w) => has(a.dw, w));
       const extra = (c: Feat) => c.tw.filter((w) => !has(a.tw, w) && has(seen, w)).length; // its words in the definition would be blanked too
       const sharing = (c: Feat) => echoed.filter((w) => has(c.tw, w)).length; // sharing the words the definition repeats keeps them showing
-      const fitT = (c: Feat) => near(c) - Math.abs(Math.log(c.q.term.length / me.term.length)) - 1.5 * extra(c) + sharing(c);
+      const fitT = (c: Feat) => near(c) - Math.abs(Math.log(c.q.term.length / me.term.length)) - 1.5 * extra(c) + sharing(c) - ((c.n >= 2) !== (a.n >= 2) ? 1.5 : 0); // "factors that…" names a list, not a model
       for (let tries = 0; tries < 6; tries++) { // a draw that blanks too much is drawn again, then the card is asked as written
         const pick = draw(alike, fitT, rand);
         const terms = [me, ...pick.map((c) => c.q)].map((q) => q.term);
@@ -194,7 +206,7 @@ export function withChoices(bank: Bank, f: Flash, rand = Math.random): Flash {
         const runs = hiddenRuns(a.shown, hide).filter(([, h]) => h);
         const blanked = runs.reduce((t, [x]) => t + tokens(x).filter(meant).length, 0);
         if (pick.length === 3 && runs.length <= 8 && blanked <= Math.max(2, Math.ceil(tokens(a.shown).filter(meant).length / 3))) { // more and it's a puzzle, not a card
-          return { ...f, ask: a.form === 'name' || a.form === 'pair' ? 'term' : 'question', prompt: me.def, options: terms.map(termText), hide, before: { prompt: a.shown } };
+          return { ...f, ask: a.form === 'name' ? 'term' : 'question', prompt: me.def, options: terms.map(termText), hide, before: { prompt: a.shown } };
         }
       }
     }
@@ -202,10 +214,10 @@ export function withChoices(bank: Bank, f: Flash, rand = Math.random): Flash {
 
   const cands = others.filter((c) => c.q.def !== me.def && !c.q.lures);
   const echoed = a.tw.filter((w) => has(a.dw, w)); // the term's words its answer repeats: a wrong option repeating them too hides that
-  const shape = a.n === 1 || /^(many|asks|name \d|pair)/.test(a.form) ? 1 : 0.4; // a list stands out beside a one-line answer, or for a term asking for several things
-  const list = a.n === 1 ? 2 : 1; // a list or a second paragraph stands out most beside a one-line answer
+  const shape = a.n !== 2 || /^(many|asks|name \d|pair)/.test(a.form) ? 1 : 0.4; // a one-liner beside lists, or a list beside one-liners, stands out
+  const list = a.n === 2 ? 1 : 2;
   const fit = (c: Feat) => near(c) + 0.6 * sim(echoed, c.dw) - shape * (0.6 * Math.min(3, Math.abs(c.n - a.n)) + ((c.n >= 2) !== (a.n >= 2) ? list : 0))
-    - (c.dash !== a.dash ? 0.5 : 0) - Math.abs(Math.log(c.len / a.len));
+    - (c.dash !== a.dash ? 0.5 : 0) - (c.lead !== a.lead ? 0.5 : 0) - Math.abs(Math.log(c.len / a.len));
   const want = askedCount(me.term) === a.n ? a.n : 0; // a term asking for 4 gets four-item options, so the count gives nothing away
   const counted = cands.filter((c) => c.n === want);
   const pick = !want ? draw(cands, fit, rand) : counted.length >= 3 ? draw(counted, fit, rand) : [...counted, ...draw(cands.filter((c) => c.n !== want), fit, rand, 3 - counted.length)];

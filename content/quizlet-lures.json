@@ -1,10 +1,30 @@
 {
  "note": "Hand-written wrong options for Quizlet cards whose answer the set's other definitions can't hide: acronyms and lettered lists (the answer is the only option spelling the letters), questions that name or imply their choices, and lists, sequences, comparisons or answers the set has no look-alikes for. Each is plainly wrong to someone who knows the card. Where wrong options are built from the answer's own items, each shares as many with each other option as the answer does, so the answer isn't the one most like the rest. Lines all the options share are held back until the card is answered. A question that names two choices offers just those two. The cards themselves stay as their author wrote them.",
  "lures": {
+  "qz-012": [
+   "model that predicts and explains human behavior by examining the relationship between perceived susceptibility, perceived severity, and the perceived benefits of a behavioral change.\n\n(suggests that behavior is primarily influenced by how threatening a health problem seems; the key for behavior change is a cue to action)",
+   "model that predicts and explains human behavior by examining the relationship between personal factors, the environment, and behavioral patterns.\n\n(suggests that behavior is primarily learned by observing others; the key for behavior change is self-efficacy built through modeling)",
+   "model that predicts and explains human behavior by examining the stages people move through, from precontemplation to maintenance of a behavioral change.\n\n(suggests that behavior changes gradually over time; the key for behavior change is matching the intervention to the person's stage)"
+  ],
   "qz-014": [
    "Lazarus's concept that stress depends on how a person appraises a situation and their resources to cope with it",
    "Cannon's concept that the body responds to threat by preparing to fight or flee",
    "Yerkes and Dodson's concept that performance rises with arousal up to a point, then declines"
+  ],
+  "qz-015": [
+   "1. trust vs. mistrust\n2. autonomy vs. shame and doubt\n3. initiative vs. guilt\n4. industry vs. inferiority",
+   "1. oral\n2. anal\n3. phallic\n4. latency",
+   "1. preoperational\n2. sensorimotor\n3. formal operational\n4. concrete operational"
+  ],
+  "qz-020": [
+   "task orientation focuses on personal effort and improvement in performance\n\nego orientation focuses on gaining approval from coaches and teammates.",
+   "task orientation focuses on getting tasks done quickly and efficiently\n\nego orientation focuses on ability/performance compared to others.",
+   "task orientation focuses on getting tasks done quickly and efficiently\n\nego orientation focuses on gaining approval from coaches and teammates."
+  ],
+  "qz-025": [
+   "a theoretical framework that explains how stress can contribute to athletic injuries\n\n- it proposes that injuries happen mainly because stressed athletes train harder and longer, so physical fatigue rather than any psychological response raises the risk of injury",
+   "a theoretical framework that explains how stress can contribute to athletic injuries\n\n- it proposes that after an injury, athletes move through grief-like stages of denial, anger, bargaining, depression, and acceptance before they return to sport",
+   "a theoretical framework that explains how stress can contribute to athletic injuries\n\n- it proposes that stress protects athletes from injury by sharpening their attention, so the most stressed athletes are injured least often"
   ],
   "qz-027": [
    "at the personality level and/or the history of stressors level",
@@ -16,8 +36,32 @@
    "coping resources",
    "stress-management interventions"
   ],
+  "qz-029": [
+   "proposes that injuries arise mainly from a single cause, usually one moment of poor technique, rather than from a mix of risk factors",
+   "proposes that injuries arise from psychological stress alone, through the athlete's response to stressful situations, rather than from physical risk factors",
+   "proposes that injuries arise from external risk factors only, such as equipment and playing surface, while factors internal to the athlete play no part"
+  ],
+  "qz-030": [
+   "external factors predispose an athlete, internal factors make an athlete more susceptible, and an inciting event results in an injury",
+   "internal factors predispose an athlete, external factors make an athlete more susceptible, and the injury results from a single cause",
+   "external factors predispose an athlete, internal factors make an athlete more susceptible, and the injury results from a single cause"
+  ],
+  "qz-031": [
+   "stress response would be considered as internal elements that predispose an athlete\n\npersonality factors would be considered external\n\nhistory of stressors is related to the athletes state/level of susceptibility",
+   "history of stressors would be considered as internal elements that predispose an athlete\n\nstress response would be considered external\n\npersonality factors are related to the athletes state/level of susceptibility"
+  ],
+  "qz-035": [
+   "intrinsic (ability to adhere, intention to, knowledge of risk injury, perceived benefits)\n\ngender, age, experience, previous injury\n\nextrinsic (weather, playing surface and equipment brand)\n\nsocial influences (coaches and/or teammates)",
+   "intrinsic (pain tolerance, sport type, playing position, training load)\n\ngender, age, experience, previous injury\n\nextrinsic (availability, low ratios of coaches to players)\n\nsocial influences (coaches and/or teammates)",
+   "intrinsic (pain tolerance, sport type, playing position, training load)\n\ngender, age, experience, previous injury\n\nextrinsic (weather, playing surface and equipment brand)\n\nsocial influences (coaches and/or teammates)"
+  ],
   "qz-036": [
    "stage models"
+  ],
+  "qz-037": [
+   "personal factors AND situational factors both influence the 3 following elements:\n\n1. behavioral response\n2. social support\n3. pain response\n\nand those 3 elements influence recovery outcomes",
+   "personal factors AND situational factors both influence the 3 following elements:\n\n1. physical response\n2. cognitive appraisal\n3. pain response\n\nand those 3 elements influence recovery outcomes",
+   "personal factors AND situational factors both influence the 3 following elements:\n\n1. physical response\n2. social support\n3. emotional response\n\nand those 3 elements influence recovery outcomes"
   ],
   "qz-040": [
    "when their sport psychologist signs off on their mental readiness. Additionally, when they have completed a set number of mental skills sessions before their return to sport.",
@@ -49,10 +93,30 @@
    "assessing\nfocusing\nresolving\nmaintaining",
    "assessing\nexploring\nevoking\nreflecting"
   ],
+  "qz-062": [
+   "a strong therapeutic alliance depends mainly on the therapist's expertise and technique, as well as the client's motivation, and matters little once the right intervention is chosen.",
+   "a strong therapeutic alliance, characterized by the client's transference onto the therapist, is critical for bringing unconscious conflicts into awareness.",
+   "a strong therapeutic alliance, characterized by the therapist setting the client's goals and assigning tasks, is critical for quick symptom relief."
+  ],
+  "qz-064": [
+   "posits that individuals are more likely to engage in health promoting behaviors if they believe important others approve of them and they intend to act.",
+   "posits that individuals adopt health promoting behaviors by watching others model them and believing they can perform them too.",
+   "posits that individuals engage in health promoting behaviors when they find them enjoyable in themselves and believe they satisfy their needs for autonomy and competence."
+  ],
+  "qz-066": [
+   "Associative internal\nassociative external\ndissociative internal\ndissociative external",
+   "Selective\ndivided\nsustained\nalternating",
+   "Wide focused\nwide diffuse\nnarrow focused\nnarrow diffuse"
+  ],
   "qz-071": [
    "environmental factors -> physical factors -> training factors -> tactical factors",
    "cultural factors -> personal factors -> training factors -> financial factors",
    "cultural factors -> physical factors -> team factors -> media factors"
+  ],
+  "qz-073": [
+   "social cohesion - the degree to which team members like each other and enjoy one another's company.",
+   "team size - the number of members on the team, with smaller teams always more cohesive.",
+   "leadership style - the degree to which the coach makes decisions for the team."
   ],
   "qz-076": [
    "Competence\nCommunication\nCohesion\nCloseness",
@@ -69,6 +133,11 @@
    "select and develop the team\nshape the environment\nmotivate athletes\nevaluate athlete performance\nread and react to the field\nmodel good sportsmanship",
    "select and develop the team\nmanage logistics and budgets\nbuild relationships\nevaluate athlete performance\ncommunicate with parents and media\nlisten and reflect"
   ],
+  "qz-093": [
+   "reliability = consistent\nvalidity = gives the same result each time it is used",
+   "reliability = accurate\nvalidity = does the measure do what it set out to do",
+   "reliability = accurate\nvalidity = gives the same result each time it is used"
+  ],
   "qz-096": [
    "consultant evaluation form\nprofile of mood states",
    "test of performance strategies\nsession rating scale",
@@ -84,10 +153,25 @@
    "1. Perceptual Stage\n2. Associative Stage\n3. Refinement Stage\n\na three stage model that explains skill acquisition",
    "1. Perceptual Stage\n2. Motor Stage\n3. Autonomous Stage\n\na three stage model that explains skill acquisition"
   ],
+  "qz-130": [
+   "focus is on understanding the task and forming a mental picture of the skill. Learners begin to associate the skill with verbal instructions.\n\nmovements are slow and inconsistent, relying on conscious thought and external feedback.",
+   "focus is on performing the skill automatically, with attention free for strategy. Learners no longer need to associate actions with their outcomes.\n\nmovements are accurate and consistent, and require little conscious effort.",
+   "focus is on learning the rules and goals of the activity. Learners begin to associate the skill with the coach's demonstrations.\n\nmovements are fully automatic, and conscious effort only gets in the way of performance."
+  ],
   "qz-133": [
-   "it can't be used during competition, only in practice",
-   "it can't capture what athletes do in their natural performance environment",
-   "it gives no information about athletes' emotional reactions or social engagement"
+   "relies on athletes accurately remembering and reporting their own behavior",
+   "requires standardized norms before any scores can be interpreted",
+   "measures only stable traits rather than behavior in the moment"
+  ],
+  "qz-134": [
+   "it is the ability to perceive, understand, and manage one's own and others' emotions\n\nobservational assessment can help build contextual intelligence",
+   "it is the speed and accuracy with which a person takes in and processes what they see\n\nobservational assessment can help build contextual intelligence",
+   "it is the depth of knowledge a person has about one particular sport or setting\n\nobservational assessment can help build contextual intelligence"
+  ],
+  "qz-135": [
+   "while formal observation needs trained observers, informal observation can be done by anyone at any time\n\nno permission or entry is needed for informal observation",
+   "while systematic observation is subjective, informal observation gives objective, standardized scores that can be compared across athletes\n\nformal training is required for informal observation",
+   "while informal observation is less accurate, athletes behave the same whether or not they are being watched\n\nathletes must be told in advance about informal observation"
   ],
   "qz-136": [
    "proxemics - observation of interpersonal relationships\n\nchronemics - factors such as posture and body movement\n\noculesics - indicators of client mental status such as volume, speech pattern, rate, and rhythm",
@@ -114,10 +198,20 @@
    "the analyzer\nthe harmonizer\nthe achiever\nthe challenger\nthe imaginer\nthe influencer",
    "the analyzer\nthe supporter\nthe persister\nthe challenger\nthe visionary\nthe promoter"
   ],
+  "qz-143": [
+   "it is a model of emotional intelligence and is based on 15 competencies grouped into the following 5 composites:\n\ndecision making\nsocial awareness\nself-regulation\nrelationship management\nresilience",
+   "it is a model of emotional intelligence and is based on 15 competencies grouped into the following 5 composites:\n\nself-motivation\ninterpersonal\nself-regulation\nconflict resolution\nleadership",
+   "it is a model of emotional intelligence and is based on 15 competencies grouped into the following 5 composites:\n\nself-motivation\nsocial awareness\nself-perception\ncreativity\nmental toughness"
+  ],
   "qz-144": [
    "Athlete intelligence quotient\n\nmeasures athletes emotional intelligence",
    "Athlete inventory questionnaire\n\nmeasures athletes cognitive skills",
    "Athlete inventory questionnaire\n\nmeasures athletes emotional intelligence"
+  ],
+  "qz-146": [
+   "cognitive-general (ex. skill execution)\ncognitive-specific (ex. strategizing)\nmotivation-general (ex. arousal and affect)\nmotivation-specific (ex. goal-oriented responses)",
+   "cognitive-general (ex. strategizing)\ncognitive-specific (ex. skill execution)\nmotivation-general (ex. goal-oriented responses)\nmotivation-specific (ex. arousal and affect)",
+   "cognitive-general (ex. skill execution)\ncognitive-specific (ex. strategizing)\nmotivation-general (ex. goal-oriented responses)\nmotivation-specific (ex. arousal and affect)"
   ],
   "qz-147": [
    "Physical\nExecution\nTechnique\nTiming\nLoad\nEffort\nPerformance",
@@ -139,15 +233,20 @@
    "peak performance refers to reaching the highest level of ability and achieving exceptional results in a specific domain\n\nflow is a mental state of complete absorption and focused attention in an activity, characterized by a deep sense of energized focus, full involvement, and enjoyment\n\nmain distinctions - flow is focused more on outcomes, while peak performance is process oriented; peak performance can be mental or physical, while flow is mental; peak performance can be a path to flow but flow does not DEPEND on peak performance.",
    "peak performance refers to reaching the highest level of ability and achieving exceptional results in a specific domain\n\nflow is a mental state of complete absorption and focused attention in an activity, characterized by a deep sense of energized focus, full involvement, and enjoyment\n\nmain distinctions - flow is focused more on outcomes, while peak performance is process oriented; flow can be mental or physical, while peak performance is mental; flow can be a path to peak performance but peak performance does not DEPEND on flow state."
   ],
+  "qz-153": [
+   "performing at your usual level when there is little or no pressure\n\ncan prepare for clutch performance only by removing all external pressures",
+   "a state of effortless absorption in which the action seems to happen by itself\n\ncan prepare for clutch performance by waiting for the flow state to arrive",
+   "freezing or making errors when the pressure is on\n\ncan prepare for clutch performance by consciously controlling each movement"
+  ],
   "qz-159": [
    "Transactional Leadership",
    "Authentic Leadership",
    "Democratic Leadership"
   ],
   "qz-164": [
-   "a multidimensional model of leadership with 5 items and a 7pt likert scale ranging from strongly disagree to strongly agree",
-   "a multidimensional model of leadership with 8 items and a 5pt likert scale ranging from strongly disagree to strongly agree",
-   "a multidimensional model of leadership with 8 items and a 7pt likert scale ranging from never to always"
+   "a multidimensional model of leadership with 5 items and a 7pt likert scale ranging from never to always",
+   "a multidimensional model of leadership with 5 items and a 5pt likert scale ranging from strongly disagree to strongly agree",
+   "a multidimensional model of leadership with 5 items and a 7pt likert scale ranging from strongly disagree to strongly agree"
   ],
   "qz-167": [
    "individualized consideration\nmanagement by exception",
@@ -158,6 +257,11 @@
    "on field: task leader (tactical) & emotional leader\n\noff field: cultural leader (sets team norms) & academic leader (study habits, school)",
    "on field: technical leader (skill demonstrations) & motivational leader\n\noff field: cultural leader (sets team norms) & community leader (outreach, charity)",
    "on field: technical leader (skill demonstrations) & emotional leader\n\noff field: social leader (curates atmosphere) & logistics leader (travel, scheduling)"
+  ],
+  "qz-172": [
+   "formal: prescribed or awarded (captain)\n\ninformal: appointed by the coach to handle team logistics and schedules",
+   "formal: earned through respect from teammates rather than assigned\n\ninformal: cultural architects and can change minds of others which aids in team cohesion",
+   "formal: earned through respect from teammates rather than assigned\n\ninformal: appointed by the coach to handle team logistics and schedules"
   ],
   "qz-175": [
    "Leader development:\nConcentrates on leader-follower development\n\nLeadership development:\nDevelops, maintains, & enhances individual leader attributes\nLeadership as social exchange\nInterpersonal competence",
@@ -170,14 +274,14 @@
    "relating\nrecognizing\nrealizing\nrewarding\nregulating"
   ],
   "qz-181": [
-   "focuses on behaviors of a person and characteristics of a specific situation (ex. specific leader behaviors will be more suitable to specific situations)",
    "focuses on traits of a person regardless of the situation (ex. the same character traits will suit every situation)",
-   "focuses on behaviors of a person regardless of the situation (ex. the same leader behaviors will suit every situation)"
+   "maintains that people are not born as leaders but are developed into them",
+   "proposes that a coach's behavior does not directly influence athlete outcomes but rather the effect is mediated by the athlete's perception and interpretation of that behavior"
   ],
   "qz-183": [
-   "identifying traits that are successful in specific situations",
    "identifying behaviors that are successful in all situations",
-   "identifying traits that are successful in all situations"
+   "seeks to understand which personality traits characterize the most successful leaders (not a well supported approach)",
+   "maintains that people are not born as leaders but are developed into them"
   ]
  }
 }

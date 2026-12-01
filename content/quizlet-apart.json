@@ -1,5 +1,5 @@
 {
- "note": "Quizlet cards about the same thing, where one card's definition could also answer another's term. Cards in a group are never offered as wrong options for each other. The cards themselves stay as their author wrote them.",
+ "note": "Quizlet cards about the same thing, where one card's definition could also answer another's term. Cards in a group are never offered as wrong options for each other. The cards themselves stay as their author wrote them. Pairs keep two single cards apart where putting them in one group would also keep apart cards that make good wrong options for each other (the three waves of CBT stay options for each other, but none is offered against \"characteristics of CBT\").",
  "groups": [
   [
    "qz-025",
@@ -117,6 +117,24 @@
    "qz-174",
    "qz-178",
    "qz-179"
+  ]
+ ],
+ "pairs": [
+  [
+   "qz-044",
+   "qz-047"
+  ],
+  [
+   "qz-045",
+   "qz-047"
+  ],
+  [
+   "qz-046",
+   "qz-047"
+  ],
+  [
+   "qz-026",
+   "qz-039"
   ]
  ]
 }

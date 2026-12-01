@@ -426,6 +426,8 @@ if (flashArg) {
   const topical = new Set();
   for (const [t, ids] of Object.entries(topics)) for (const id of ids) { if (!qids.has(id)) err(`quizlet-topics: unknown id ${id} in ${t}`); if (topical.has(id)) err(`quizlet-topics: ${id} is in two topics`); topical.add(id); }
   if (Object.keys(topics).length) for (const id of qids) if (!topical.has(id)) err(`quizlet-topics: ${id} has no topic`);
+  const pairs = fs.existsSync(path.join(ROOT, 'content/quizlet-apart.json')) ? rd('content/quizlet-apart.json').pairs ?? [] : [];
+  for (const p of pairs) if (!Array.isArray(p) || p.length !== 2 || p[0] === p[1] || p.some((id) => !qids.has(id))) err(`quizlet-apart: bad pair ${JSON.stringify(p)}`);
   if (quizlet.length && new Set(quizlet.map((q) => q.def)).size < 4) err('Quizlet set needs at least 4 different definitions (one answer and three distractors)');
   const lures = fs.existsSync(path.join(ROOT, 'content/quizlet-lures.json')) ? rd('content/quizlet-lures.json').lures : {};
   for (const [id, l] of Object.entries(lures)) {

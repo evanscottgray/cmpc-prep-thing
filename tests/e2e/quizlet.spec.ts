@@ -25,7 +25,7 @@ async function answerCard(page: Page, how: 'right' | 'wrong') {
     k = texts.reduce((b, t, i) => (full.includes(t) && (b < 0 || t.length > texts[b].length) ? i : b), -1);
   } else { // the option whose card's definition shares the most words with what's shown
     const seen = wordsOf(prompt);
-    const score = texts.map((t) => { const q = cards.find((x) => x.term.replace(/\s*\?$/, '') === t || x.term === t); return q ? [...wordsOf(q.def)].filter((w) => seen.has(w)).length : -1; });
+    const score = texts.map((t) => { const q = cards.find((x) => [x.term.replace(/\s*\?$/, ''), x.term].some((y) => y.toLowerCase() === t.toLowerCase())); return q ? [...wordsOf(q.def)].filter((w) => seen.has(w)).length : -1; });
     k = score.indexOf(Math.max(...score));
   }
   expect(k, `the answer to "${prompt.slice(0, 60)}" is offered`).toBeGreaterThanOrEqual(0);
