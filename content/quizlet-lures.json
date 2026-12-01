@@ -1,6 +1,16 @@
 {
- "note": "Hand-written wrong options for Quizlet cards whose answer the set's other definitions can't hide: acronyms and lettered lists (the answer is the only option spelling the letters), sequences (the same steps in other orders), questions that name or imply their choices, and lists or comparisons the set has no look-alikes for. Each is plainly wrong to someone who knows the card. Where wrong options are built from the answer's own items, each shares as many with each other option as the answer does, so the answer isn't the one most like the rest. A question that names two choices offers just those two. The cards themselves stay as their author wrote them.",
+ "note": "Hand-written wrong options for Quizlet cards whose answer the set's other definitions can't hide: acronyms and lettered lists (the answer is the only option spelling the letters), questions that name or imply their choices, and lists, sequences, comparisons or answers the set has no look-alikes for. Each is plainly wrong to someone who knows the card. Where wrong options are built from the answer's own items, each shares as many with each other option as the answer does, so the answer isn't the one most like the rest. Lines all the options share are held back until the card is answered. A question that names two choices offers just those two. The cards themselves stay as their author wrote them.",
  "lures": {
+  "qz-014": [
+   "Lazarus's concept that stress depends on how a person appraises a situation and their resources to cope with it",
+   "Cannon's concept that the body responds to threat by preparing to fight or flee",
+   "Yerkes and Dodson's concept that performance rises with arousal up to a point, then declines"
+  ],
+  "qz-027": [
+   "at the personality level and/or the history of stressors level",
+   "at the injury severity level and/or the rehabilitation level",
+   "at the training load level and/or the equipment level"
+  ],
   "qz-028": [
    "personality",
    "coping resources",
@@ -10,14 +20,19 @@
    "stage models"
   ],
   "qz-040": [
-   "when they have been medically cleared, whatever their psychological state. Additionally, when their strength and range of motion are back to pre-injury levels for a safe return to sport.",
-   "when they can train at full intensity without pain for two weeks. Additionally, when their coach and medical staff agree the timing is right for a return to sport.",
-   "when they no longer think about the injury at all. Additionally, when they have rebuilt the fitness they lost, so nothing physical could impede a return to sport."
+   "when their sport psychologist signs off on their mental readiness. Additionally, when they have completed a set number of mental skills sessions before their return to sport.",
+   "when they express a strong wish to return as soon as possible. Additionally, when they show no outward sign of worry to coaches or teammates about a return to sport.",
+   "when they score above the norm on a readiness questionnaire. Additionally, when they no longer think about the injury at all during training or their return to sport."
   ],
   "qz-048": [
    "Rational Emotive Behavior Therapy (Ellis)\n- activating agent (A) -> irrational Belief (B) -> Cognitions (C) -> Defusion (D) -> Evaluation (E)",
    "Rational Emotive Behavior Therapy (Ellis)\n- activating agent (A) -> Behavior (B) -> Consequences (C) -> Desensitization (D) -> Evaluation (E)",
    "Rational Emotive Behavior Therapy (Ellis)\n- activating agent (A) -> Behavior (B) -> Cognitions (C) -> Disputation (D) -> Emotional release (E)"
+  ],
+  "qz-053": [
+   "Questioning\nInterpreting\nConfronting\nReassuring\nGiving feedback",
+   "Advising\nEncouraging\nConfronting\nDiagnosing\nSetting goals",
+   "Advising\nInterpreting\nParaphrasing\nSelf-disclosing\nProblem solving"
   ],
   "qz-055": [
    "Open ended questions\nadvice\nreassurance\nsupport",
@@ -35,9 +50,9 @@
    "assessing\nexploring\nevoking\nreflecting"
   ],
   "qz-071": [
-   "personal factors -> team factors -> leadership factors -> environmental factors",
-   "team factors -> leadership factors -> environmental factors -> personal factors",
-   "leadership factors -> environmental factors -> personal factors -> team factors"
+   "environmental factors -> physical factors -> training factors -> tactical factors",
+   "cultural factors -> personal factors -> training factors -> financial factors",
+   "cultural factors -> physical factors -> team factors -> media factors"
   ],
   "qz-076": [
    "Competence\nCommunication\nCohesion\nCloseness",
@@ -48,6 +63,11 @@
    "confidence",
    "connection",
    "character"
+  ],
+  "qz-089": [
+   "set the vision and strategy\nmanage logistics and budgets\nmotivate athletes\nconduct practices and prep for competition\ncommunicate with parents and media\nmodel good sportsmanship",
+   "select and develop the team\nshape the environment\nmotivate athletes\nevaluate athlete performance\nread and react to the field\nmodel good sportsmanship",
+   "select and develop the team\nmanage logistics and budgets\nbuild relationships\nevaluate athlete performance\ncommunicate with parents and media\nlisten and reflect"
   ],
   "qz-096": [
    "consultant evaluation form\nprofile of mood states",
@@ -65,9 +85,14 @@
    "1. Perceptual Stage\n2. Motor Stage\n3. Autonomous Stage\n\na three stage model that explains skill acquisition"
   ],
   "qz-133": [
-   "the observer has to rely on the athlete's own self-report",
-   "observation can only be done in a lab, away from the athlete's sport",
-   "athletes must fill in long questionnaires before they can be observed"
+   "it can't be used during competition, only in practice",
+   "it can't capture what athletes do in their natural performance environment",
+   "it gives no information about athletes' emotional reactions or social engagement"
+  ],
+  "qz-136": [
+   "proxemics - observation of interpersonal relationships\n\nchronemics - factors such as posture and body movement\n\noculesics - indicators of client mental status such as volume, speech pattern, rate, and rhythm",
+   "haptics - observation of interpersonal relationships\n\nkinesics - factors such as posture and body movement\n\noculesics - indicators of client mental status such as volume, speech pattern, rate, and rhythm",
+   "haptics - observation of interpersonal relationships\n\nchronemics - factors such as posture and body movement\n\nparalanguage - indicators of client mental status such as volume, speech pattern, rate, and rhythm"
   ],
   "qz-137": [
    "coping with adversity\nperforming under fatigue\nimagery/mental rehearsal\nconcentration\nemotional control\nteam cohesion\nleadership",
@@ -119,6 +144,16 @@
    "Authentic Leadership",
    "Democratic Leadership"
   ],
+  "qz-164": [
+   "a multidimensional model of leadership with 5 items and a 7pt likert scale ranging from strongly disagree to strongly agree",
+   "a multidimensional model of leadership with 8 items and a 5pt likert scale ranging from strongly disagree to strongly agree",
+   "a multidimensional model of leadership with 8 items and a 7pt likert scale ranging from never to always"
+  ],
+  "qz-167": [
+   "individualized consideration\nmanagement by exception",
+   "contingent reward\ninspirational motivation",
+   "contingent reward\nmanagement by exception"
+  ],
   "qz-170": [
    "on field: task leader (tactical) & emotional leader\n\noff field: cultural leader (sets team norms) & academic leader (study habits, school)",
    "on field: technical leader (skill demonstrations) & motivational leader\n\noff field: cultural leader (sets team norms) & community leader (outreach, charity)",
@@ -133,6 +168,16 @@
    "reflecting\nrecognizing\nrallying\nreviewing\nrecruiting",
    "relating\nrepresenting\nrallying\nresponding\nreframing",
    "relating\nrecognizing\nrealizing\nrewarding\nregulating"
+  ],
+  "qz-181": [
+   "focuses on behaviors of a person and characteristics of a specific situation (ex. specific leader behaviors will be more suitable to specific situations)",
+   "focuses on traits of a person regardless of the situation (ex. the same character traits will suit every situation)",
+   "focuses on behaviors of a person regardless of the situation (ex. the same leader behaviors will suit every situation)"
+  ],
+  "qz-183": [
+   "identifying traits that are successful in specific situations",
+   "identifying behaviors that are successful in all situations",
+   "identifying traits that are successful in all situations"
   ]
  }
 }

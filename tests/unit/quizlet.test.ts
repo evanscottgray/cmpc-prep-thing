@@ -75,11 +75,13 @@ describe('Quizlet cards: the answer can\'t be told by its look', () => {
     }
     expect(sum / n).toBeLessThan(0.27); // was 54% when wrong options were the nearest cards in the set
     for (const [k, r] of Object.entries(rate)) expect(r, `${k} tells on ${(100 * r).toFixed(1)}% of showings`).toBeLessThan(0.03);
+    // nor on any one card more than a quarter of the time (qz-036 names its two choices in the question: a fair coin flip)
+    for (const [k, ids] of Object.entries(tells)) for (const id of new Set(ids)) if (id !== 'qz-036') expect(ids.filter((x) => x === id).length, `${k} tells on ${id}`).toBeLessThanOrEqual(SEEDS / 4);
   });
 
   it('a term asking for a count gets only options with that many items', () => {
     const counted = set.filter((q) => askedCount(q.term) && askedCount(q.term) === itemCount(withoutNotes(q.def)) && !q.lures);
-    expect(counted.length).toBeGreaterThan(15);
+    expect(counted.length).toBeGreaterThan(10);
     let asked = 0;
     for (const q of counted) for (const f of showings(q.id)) {
       if (f.ask) continue; // the other way round: the options are terms, all asking for the same count
@@ -106,9 +108,10 @@ describe('Quizlet cards: the answer can\'t be told by its look', () => {
       const shared = opts.map((a) => opts.reduce((n, b) => n + (a === b ? 0 : [...a].filter((x) => b.has(x)).length), 0));
       expect(new Set(shared).size, `${q.id} ${shared}`).toBe(1);
     }
-    // A sequence gets the same steps in other orders, each step in each place once.
-    const steps = shown('qz-071', 1).options!.map((o) => o.split(' -> '));
-    for (let i = 0; i < 4; i++) expect(new Set(steps.map((s) => s[i])).size).toBe(4);
+    // Lines every option shares (a lead-in, a shared definition) wait until it's answered: they say nothing about which is right.
+    expect(shown('qz-138', 1).before!.options!.every((o) => !o.includes('test of performance strategies'))).toBe(true);
+    expect(shown('qz-152', 1).before!.options!.every((o) => o.startsWith('main distinctions'))).toBe(true);
+    expect(shown('qz-175', 1).before!.options!.every((o) => o.startsWith('Leader development:'))).toBe(true); // a short heading stays
   });
 
   it('a question that names its choices offers those choices', () => {
@@ -191,7 +194,7 @@ describe('Quizlet cards: asked either way', () => {
       askedCount('CSAI-2 (Competitive state anxiety inventory -2)'), askedCount('what are 2 aspects of mindfulness training according to Bishop (2004)'),
       askedCount("explain the cognitive stage of Fitts and Posner's 3-stage model")]).toEqual([4, 6, 7, 0, 2, 0]);
     expect(['qz-011', 'qz-149', 'qz-139', 'qz-050', 'qz-107', 'qz-177', 'qz-003'].map((id) => itemCount(withoutNotes(card(id).def)))).toEqual([6, 5, 3, 6, 1, 3, 3]);
-    expect([same('catastrophe', 'catastrophic'), same('evaluating', 'evaluation'), same('competitive', 'competence'), same('motivation', 'amotivation'), stem("athlete's"), stem('stress')]).toEqual([true, true, false, false, 'athlete', 'stress']);
+    expect([same('catastrophe', 'catastrophic'), same('evaluating', 'evaluation'), same('competitive', 'competence'), same('posit', 'positive'), same('transference', 'countertransference'), stem("athlete's"), stem('stress'), stem('injuries')]).toEqual([true, true, false, false, true, 'athlete', 'stress', 'injury']);
     expect([formOf('reliability vs validity?'), formOf('according to Brewer and Redmond (2017) when are athletes able to return to sport?'), formOf('which interventions have solid roots?'), formOf('what are the 4 stages of X?', 4), formOf('what are the 4 stages of X?', 2)]).toEqual(['pair', 'when', 'many', 'asks 4', 'many']);
   });
 });

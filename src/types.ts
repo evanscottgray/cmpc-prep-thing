@@ -20,7 +20,7 @@ export interface Flash {
   before?: { prompt?: string; options?: string[] }; // a Quizlet card's text until it's answered (notes held back), where it differs
 }
 /** A term card from a shared Quizlet set, kept as its author wrote it (drilled as a separate pool). */
-export interface QuizletCard { id: string; term: string; def: string; same?: string; lures?: string[] } // same: cards that could answer each other share it; lures: hand-written wrong options
+export interface QuizletCard { id: string; term: string; def: string; same?: string; topic?: string; lures?: string[] } // same: cards that could answer each other share it; topic: its section of the set; lures: hand-written wrong options
 export type FlashPool = 'facts' | 'quizlet';
 export interface Blueprint {
   domains: { id: DomainId; name: string; weight: number }[];

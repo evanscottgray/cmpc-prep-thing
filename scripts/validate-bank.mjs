@@ -422,14 +422,18 @@ if (flashArg) {
     if (!Array.isArray(g) || g.length < 2) err(`quizlet-apart: a group needs at least 2 ids (${JSON.stringify(g)})`);
     for (const id of g ?? []) { if (!qids.has(id)) err(`quizlet-apart: unknown id ${id}`); if (grouped.has(id)) err(`quizlet-apart: ${id} is in two groups`); grouped.add(id); }
   }
+  const topics = fs.existsSync(path.join(ROOT, 'content/quizlet-topics.json')) ? rd('content/quizlet-topics.json').topics : {};
+  const topical = new Set();
+  for (const [t, ids] of Object.entries(topics)) for (const id of ids) { if (!qids.has(id)) err(`quizlet-topics: unknown id ${id} in ${t}`); if (topical.has(id)) err(`quizlet-topics: ${id} is in two topics`); topical.add(id); }
+  if (Object.keys(topics).length) for (const id of qids) if (!topical.has(id)) err(`quizlet-topics: ${id} has no topic`);
   if (quizlet.length && new Set(quizlet.map((q) => q.def)).size < 4) err('Quizlet set needs at least 4 different definitions (one answer and three distractors)');
   const lures = fs.existsSync(path.join(ROOT, 'content/quizlet-lures.json')) ? rd('content/quizlet-lures.json').lures : {};
   for (const [id, l] of Object.entries(lures)) {
     const q = quizlet.find((x) => x.id === id);
     if (!q) { err(`quizlet-lures: unknown id ${id}`); continue; }
     if (!Array.isArray(l) || l.length < 1 || l.length > 3) { err(`quizlet-lures: ${id} needs 1 to 3 wrong options`); continue; }
-    if (l.some((x) => typeof x !== 'string' || !x.trim() || x !== x.trim())) err(`quizlet-lures: ${id} has an empty or untrimmed option`);
     const plain = (t) => t.split('\n').filter((x) => !/^\*\*[\s\S]*\*\*$/.test(x.trim())).join('\n').replace(/\n{3,}/g, '\n\n').trim(); // as shown before answering
+    if (l.some((x) => typeof x !== 'string' || !plain(x) || x !== x.trim())) { err(`quizlet-lures: ${id} has an empty or untrimmed option`); continue; }
     if (new Set([q.def, ...l]).size !== l.length + 1 || new Set([plain(q.def), ...l.map(plain)]).size !== l.length + 1) err(`quizlet-lures: ${id} repeats an option or its own definition`);
   }
 

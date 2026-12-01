@@ -16,6 +16,8 @@ const quizlet = list('content/quizlet').flatMap((f) => rd(`content/quizlet/${f}`
 const same = new Map((fs.existsSync(path.join(ROOT, 'content/quizlet-apart.json')) ? rd('content/quizlet-apart.json').groups : []).flatMap((g) => g.map((id) => [id, g[0]])));
 // Hand-written wrong options for cards the set can't supply fair ones for (acronyms, "which of these" questions).
 const lures = fs.existsSync(path.join(ROOT, 'content/quizlet-lures.json')) ? rd('content/quizlet-lures.json').lures : {};
+// Sections of the set by topic: wrong options come from the card's own section first.
+const topic = new Map(Object.entries(fs.existsSync(path.join(ROOT, 'content/quizlet-topics.json')) ? rd('content/quizlet-topics.json').topics : {}).flatMap(([t, ids]) => ids.map((id) => [id, t])));
 const bp = rd('content/blueprint.json');
 const refs = rd('content/references.json').refs;
 
@@ -53,7 +55,7 @@ const body = {
   cards: cards.map(({ _file, body, ...c }) => ({ ...c, body: paragraphs(body) })),
   refs: refOut,
   ...(flash.length ? { flash: flash.map(({ _file, ...f }) => f) } : {}),
-  ...(quizlet.length ? { quizlet: quizlet.map(({ id, term, def }) => ({ id, term, def, ...(same.has(id) ? { same: same.get(id) } : {}), ...(lures[id] ? { lures: lures[id] } : {}) })) } : {}),
+  ...(quizlet.length ? { quizlet: quizlet.map(({ id, term, def }) => ({ id, term, def, ...(same.has(id) ? { same: same.get(id) } : {}), ...(topic.has(id) ? { topic: topic.get(id) } : {}), ...(lures[id] ? { lures: lures[id] } : {}) })) } : {}),
 };
 const json = JSON.stringify(body);
 const version = crypto.createHash('sha256').update(json).digest('hex').slice(0, 12);
