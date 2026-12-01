@@ -1,0 +1,927 @@
+[
+ {
+  "id": "qz-001",
+  "term": "AASP Ethics",
+  "def": "Competence\nintegrity\nrespect for others' rights/dignity\nconcern for others' wellbeing\nsocial responsibility\nscientific and professional responsibility"
+ },
+ {
+  "id": "qz-002",
+  "term": "Inverted U hypothesis",
+  "def": "as physiological arousal increases, performance improves but only up to a certain point, after which performance will decline"
+ },
+ {
+  "id": "qz-003",
+  "term": "IZOF model",
+  "def": "(Individual zones of optimal functioning)\n- zones at which individuals perform their best\n- athletes feel most confident, relaxed, and motivated\n- peak flow, not just a single point but a zone/window"
+ },
+ {
+  "id": "qz-004",
+  "term": "multidimensional theory of anxiety",
+  "def": "cognitive anxiety and somatic anxiety relate to performance in different ways\n- cognitive anxiety is negatively related to performance (as cognitive anxiety goes up, performance goes down)\n- somatic anxiety is related to performance in an inverted U fashion"
+ },
+ {
+  "id": "qz-005",
+  "term": "catastrophe model of anxiety",
+  "def": "performance can be high until a catastrophic level of arousal and then performance heavily deteriorates"
+ },
+ {
+  "id": "qz-006",
+  "term": "facilitative competitive anxiety",
+  "def": "when athletes perceive their skills and abilities as comparable to the challenge they can cope with performance pressure and achieve goals"
+ },
+ {
+  "id": "qz-007",
+  "term": "debilitative competitive anxiety",
+  "def": "when athletes perceive their skills and abilities as being insufficient to meet the demands of the challenge and cannot cope with performance pressure or achieve goals"
+ },
+ {
+  "id": "qz-008",
+  "term": "Control Model of Debilitative and Facilitative Competitive Anxiety (Jones)",
+  "def": "depending on how individuals evaluate their anxiety (as being either debilitative or facilitative) predicts whether anxiety actually helps or hinders performance.\n\n(the way an individual interprets their anxiety symptoms as being debilitative or facilitative is influenced by their perceived level of control over the situation along with their ability to achieve their goals)."
+ },
+ {
+  "id": "qz-009",
+  "term": "reversal theory",
+  "def": "levels of arousal are appraised and interpreted subsequently impacting experience.\n\n(Ex. high arousal can be interpreted as being excitement OR anxiety; low arousal could be perceived as boredom or relaxation)\n\nIn other words, how the arousal is interpreted impacts performance; shifting interpretations can help or hinder performance and these SHIFTS are called reversals."
+ },
+ {
+  "id": "qz-010",
+  "term": "cue utilization model",
+  "def": "as arousal levels increase, our focus narrows from broad (low arousal) to very narrow/detailed (high arousal)\n\n- this is helpful to a certain point, allowing athletes to focus on relevant cues but then can become performance hindering if focus narrows too much becoming granular and rigid"
+ },
+ {
+  "id": "qz-011",
+  "term": "Transtheoretical Model of change",
+  "def": "six stages to behavior change\n1. precontemplation\n2. contemplation\n3. preparation\n4. action\n5. maintainance\n6. termination"
+ },
+ {
+  "id": "qz-012",
+  "term": "Theory of planned behavior",
+  "def": "model that predicts and explains human behavior by examining the relationship between intentions, attitudes, and perceived behavioral control.\n\n(suggests that behavior is primarily influenced by an individuals intention to perform that behavior; the key for behavior change is the intention to perform the behavior)"
+ },
+ {
+  "id": "qz-013",
+  "term": "social cognitive theory",
+  "def": "explains how people learn and behave by observing others, interacting with their environment, and experiencing the consequences of their actions"
+ },
+ {
+  "id": "qz-014",
+  "term": "General Adaptation Syndrome",
+  "def": "Seyle's concept that the body responds to stress with alarm, resistance and exhaustion"
+ },
+ {
+  "id": "qz-015",
+  "term": "Piaget's stages of cognitive development",
+  "def": "1. sensorimotor\n2. preoperational\n3. concrete operational\n4. formal operational"
+ },
+ {
+  "id": "qz-016",
+  "term": "sensorimotor",
+  "def": "age 0-2; egocentric; learning the world through sensation and movement"
+ },
+ {
+  "id": "qz-017",
+  "term": "preoperational",
+  "def": "age 2-7; language centric; development of language and symbolic thought but struggle with logical reasoning."
+ },
+ {
+  "id": "qz-018",
+  "term": "concrete operational",
+  "def": "age 7-11; development of logical reasoning skills; understanding of conservation, reversibility, and classification, but struggle with abstract thought."
+ },
+ {
+  "id": "qz-019",
+  "term": "formal operational",
+  "def": "age 11+; abstract thought development; problem solving; understands hypotheticals"
+ },
+ {
+  "id": "qz-020",
+  "term": "goal orientation: task v ego",
+  "def": "task orientation focuses on personal effort and improvement in performance\n\nego orientation focuses on ability/performance compared to others."
+ },
+ {
+  "id": "qz-021",
+  "term": "what are some facts that impact goal orientation",
+  "def": "cognitive development level (age)\nself-efficacy\nneed for achievement\nperceptions of the motivational climate"
+ },
+ {
+  "id": "qz-022",
+  "term": "Attribution theory",
+  "def": "looks at locus of causality, explores how people explain the causes of events/behaviors (both their own and others)"
+ },
+ {
+  "id": "qz-023",
+  "term": "Dispositional attribution",
+  "def": "explains behavior by attributing it to an individuals' internal characteristics (ex. personality, motivation, ability)"
+ },
+ {
+  "id": "qz-024",
+  "term": "situational attribution (External)",
+  "def": "explaining behavior by attributing it to external factors such as the situation, environment, or others."
+ },
+ {
+  "id": "qz-025",
+  "term": "stress injury model",
+  "def": "a theoretical framework that explains how stress can contribute to athletic injuries\n\n- it proposes that an individual's response to stressful situations, influenced by personality, history of stressors, coping resources, and interventions, can lead to physiological and attentional changes that increase the risk of injury"
+ },
+ {
+  "id": "qz-026",
+  "term": "physiological factors that influence the stress injury model",
+  "def": "personality\nhistory of stressors\ncoping resources"
+ },
+ {
+  "id": "qz-027",
+  "term": "where can interventions be targeted for the stress injury model?",
+  "def": "at the cognitive appraisal level and/or the coping resources level"
+ },
+ {
+  "id": "qz-028",
+  "term": "which component of the stress injury model had the strongest correlation to injury than any other component?",
+  "def": "stress response"
+ },
+ {
+  "id": "qz-029",
+  "term": "multifactorial model of sport injury",
+  "def": "proposes that injuries arise from the complex interplay of various risk factors, both internal (intrinsic) and external (extrinsic) to the athlete, rather than from a single cause"
+ },
+ {
+  "id": "qz-030",
+  "term": "explain the multifactorial model of sport injury",
+  "def": "internal factors predispose an athlete, external factors make an athlete more susceptible, and an inciting event results in an injury"
+ },
+ {
+  "id": "qz-031",
+  "term": "how does the multifactorial model of sport injury align with the stress injury model?",
+  "def": "personality factors would be considered as internal elements that predispose an athlete\n\nhistory of stressors would be considered external\n\nstress response is related to the athletes state/level of susceptibility"
+ },
+ {
+  "id": "qz-032",
+  "term": "what are some of the psychosocial variables that influence sport injury?",
+  "def": "stress\npersonality\nhistory of stressors\nmood states\nresponses to stress"
+ },
+ {
+  "id": "qz-033",
+  "term": "what are some of the psychosocial responses to sport injury?",
+  "def": "cognitive - injury related thoughts, coping related thoughts, self perception\n\nemotional responses - anger, confusion, sadness\n\nbehavioral responses - active problem focused, avoidant emotion focused"
+ },
+ {
+  "id": "qz-034",
+  "term": "factors that help prevent sport injury?",
+  "def": "training, equipment, psychosocial aspects (ex. stress management)\n\nMPCs to help with stress management"
+ },
+ {
+  "id": "qz-035",
+  "term": "Factors that predict adherence to sport injury prevention",
+  "def": "intrinsic (ability to adhere, intention to, knowledge of risk injury, perceived benefits)\n\ngender, age, experience, previous injury\n\nextrinsic (availability, low ratios of coaches to players)\n\nsocial influences (coaches and/or teammates)\n\n**adherence to programs increase when the intervention emphasizes enhancement rather than prevention**"
+ },
+ {
+  "id": "qz-036",
+  "term": "which of the following two models have greater empirical support for psychological responses to sport injury: cognitive appraisal model or stage models?",
+  "def": "cognitive appraisal model"
+ },
+ {
+  "id": "qz-037",
+  "term": "describe the connection between elements in the integrated model of psychological response to sport injury",
+  "def": "personal factors AND situational factors both influence the 3 following elements:\n\n1. behavioral response\n2. cognitive appraisal\n3. emotional response\n\nand those 3 elements influence recovery outcomes"
+ },
+ {
+  "id": "qz-038",
+  "term": "what does the integrated model of psychological response to sport injury posit?",
+  "def": "this model suggests that both personal factors and situational factors influence an individuals cognitive appraisal of a situation, their behavioral response, and their emotional response. Those three elements, in turn, impact the recovery outcome (which can also influence emotional and behavioral responses)."
+ },
+ {
+  "id": "qz-039",
+  "term": "what are three psychological factors that impact sport injury rehab outcomes?",
+  "def": "stress\nanxiety\nfear of reinjury"
+ },
+ {
+  "id": "qz-040",
+  "term": "according to Brewer and Redmond (2017) when are athletes able to return to sport from a cognitive affective perspective?",
+  "def": "when they possess, or have access to, psychological resources that facilitate a safe, productive, and enjoyable return to sport. Additionally, when they are free of psychological attributes that could impede such a return."
+ },
+ {
+  "id": "qz-041",
+  "term": "what contributes to psychological readiness after injury?",
+  "def": "realistic expectations\nhigh levels of confidence and motivation\nlow levels of fear and anxiety regarding return to sport."
+ },
+ {
+  "id": "qz-042",
+  "term": "what are some empirically supported interventions for injury rehab?",
+  "def": "biofeedback\ngoal setting\nimagery\nmodeling\nself-talk"
+ },
+ {
+  "id": "qz-043",
+  "term": "which interventions have solid theoretical roots, but lack empirical support for injury rehab?",
+  "def": "counseling\nexpressive writing\nperformance enhancement groups\nrelaxation training\nsocial support\n**This is simply due to a lack of experimental testing rather than ineffectiveness**"
+ },
+ {
+  "id": "qz-044",
+  "term": "what was the 1st wave of cbt?",
+  "def": "behavior modification"
+ },
+ {
+  "id": "qz-045",
+  "term": "what was the 2nd wave of cbt?",
+  "def": "modification of dysfunctional cognitions/thought processes"
+ },
+ {
+  "id": "qz-046",
+  "term": "what was the 3rd wave of CBT?",
+  "def": "psychological and behavioral processes that facilitate health and well-being rather than reducing psychological and emotional symptoms."
+ },
+ {
+  "id": "qz-047",
+  "term": "characteristics of CBT?",
+  "def": "thoughts, feelings, and behaviors are interconnected\n\nidentify the dysfunctional thought pattern and/or behaviors, and replace/modify them with functional coping mechanisms/cognitive functions/physical behaviors."
+ },
+ {
+  "id": "qz-048",
+  "term": "REBT - ABCDE",
+  "def": "Rational Emotive Behavior Therapy (Ellis)\n- activating agent (A) -> irrational Belief (B) -> Consequences (C) -> Disputation (D) -> Effective new beliefs (E)"
+ },
+ {
+  "id": "qz-049",
+  "term": "Key tenets of REBT",
+  "def": "REBT emphasizes that our interpretation of events, rather than the events themselves, are the primary drivers of our emotional and behavioral responses."
+ },
+ {
+  "id": "qz-050",
+  "term": "six tenets of ACT",
+  "def": "self as context\npresent moment\nvalues\ndefusion\ncommitted action\nacceptance\n\n**goal here is to promote behavior change in a way that is aligned with personal values**"
+ },
+ {
+  "id": "qz-051",
+  "term": "What is psychodynamic therapy and how does it apply to sport?",
+  "def": "Freud's Psychodynamic therapy focuses on exploring a person's past experiences, thoughts, and feelings and how they influence their current behavior and/or relationships.\n\nNOT behavior therapy\nFocus is on understanding\nbringing subconscious to the conscious"
+ },
+ {
+  "id": "qz-052",
+  "term": "Solution Focused Brief Therapy (what it is and interventions used)",
+  "def": "focuses on guiding a client away from utilizing problem-oriented talk and towards them using solution-oriented talk.\n\ninterventions utilized are the miracle question, interpretation, and reframing\n\n(Steve de Shazer & Insoo Kim Berg)"
+ },
+ {
+  "id": "qz-053",
+  "term": "What are the basic active listening skills?",
+  "def": "Questioning\nEncouraging\nParaphrasing\nSummarizing\nReflecting feelings"
+ },
+ {
+  "id": "qz-054",
+  "term": "What are the goals of motivational interviewing?",
+  "def": "-Help identify the problem behavior\n-Set an agenda\n-Develop discrepancy between current and desired behavior\n-Elicit and Reinforce the patient's ideas\n-Elicit Specific steps toward change\n-Elicit commitment to change"
+ },
+ {
+  "id": "qz-055",
+  "term": "What does OARS stand for in the context of Motivational Interviewing?",
+  "def": "Open ended questions\naffirmations\nreflections\nsummaries"
+ },
+ {
+  "id": "qz-056",
+  "term": "Motivational interviewing PACE model",
+  "def": "Partnership\nAcceptance\nCompassion\nEvocation"
+ },
+ {
+  "id": "qz-057",
+  "term": "what are the 4 stages of motivational interviewing?",
+  "def": "engaging\nfocusing\nevoking\nplanning"
+ },
+ {
+  "id": "qz-058",
+  "term": "what are some rapport building skills?",
+  "def": "effective attending behaviors\nlistening skills\nbody language\nempathetically confronting\nreflecting meaning\ngiving feedback\ntaking a client-centered approach\nsharing concrete and applicable mental skills\nsetting appropriate boundaries"
+ },
+ {
+  "id": "qz-059",
+  "term": "Transference",
+  "def": "when a person redirects their feelings or desires, particularly those unconsciously retained from childhood, onto a new or present-day person, often a therapist."
+ },
+ {
+  "id": "qz-060",
+  "term": "countertransference",
+  "def": "when a therapist/consultant expresses emotional reactions and unconscious responses towards a client (transference in reverse)"
+ },
+ {
+  "id": "qz-061",
+  "term": "5 stage interview structure",
+  "def": "building the relationship\nproblem assessment\ngoals/goal setting\nintervention\naction/generalization (taking the insights and strategies learned and using them/applying them to real life)"
+ },
+ {
+  "id": "qz-062",
+  "term": "describe Bordin's conceptualization of the working alliance",
+  "def": "a strong therapeutic alliance, characterized by agreement on goals and tasks, as well as a positive bond between therapist and client, is critical for successful therapeutic outcomes."
+ },
+ {
+  "id": "qz-063",
+  "term": "what are the 3 core components of Bordin's theory of alliance?",
+  "def": "agreement on goals\nagreement on tasks\ndevelopment of a bond"
+ },
+ {
+  "id": "qz-064",
+  "term": "what is the health belief model?",
+  "def": "posits that individuals are more likely to engage in health promoting behaviors, if they perceive a threat to their health and believe that a specific action will be effective in reducing that threat."
+ },
+ {
+  "id": "qz-065",
+  "term": "what are the components of the health belief model?",
+  "def": "Perceived susceptibility\nperceived severity\nperceived benefits\nperceived barriers\nself-efficacy\ncues to action"
+ },
+ {
+  "id": "qz-066",
+  "term": "what are the 4 quadrants of Nideffer's model of attention?",
+  "def": "Broad internal\nbroad external\nnarrow internal\nnarrow external"
+ },
+ {
+  "id": "qz-067",
+  "term": "Provide an example of broad internal attention",
+  "def": "assessing physical/mental fatigue"
+ },
+ {
+  "id": "qz-068",
+  "term": "provide an example of broad external attention",
+  "def": "assessing the opposition"
+ },
+ {
+  "id": "qz-069",
+  "term": "provide an example of narrow internal attention",
+  "def": "focusing on one aspect of your response (ex. legs shaking when nervous)"
+ },
+ {
+  "id": "qz-070",
+  "term": "provide an example of narrow external attention",
+  "def": "focusing on where your mark is positioned"
+ },
+ {
+  "id": "qz-071",
+  "term": "what is the correct sequence of carron's conceptual model of cohesion?",
+  "def": "environmental factors -> personal factors -> team factors -> leadership factors"
+ },
+ {
+  "id": "qz-072",
+  "term": "Marten's Model of Effective Leadership",
+  "def": "Leader qualities + leadership style + followers qualities + situation factors"
+ },
+ {
+  "id": "qz-073",
+  "term": "what is the greatest determining factor in overall cohesion?",
+  "def": "task cohesion - the degree to which team members are committed to achieving a common goal."
+ },
+ {
+  "id": "qz-074",
+  "term": "what is Kirkpatrick's model of training evaluation?",
+  "def": "A four-level framework for assessing the effectiveness of training programs."
+ },
+ {
+  "id": "qz-075",
+  "term": "What are the four levels of Kirkpatrick's model?",
+  "def": "reaction - the immediate response of participants to the training\n\nlearning - whether participants acquired the intended knowledge, skills, and abilities during the training\n\nbehavior - whether participants are applying the newly learned KSAs in their environment\n\nResults - the overall impact of the training on the group/organization"
+ },
+ {
+  "id": "qz-076",
+  "term": "Cote and Gilbert's 4C's on sport coaching",
+  "def": "Competence\nConfidence\nConnection\nCharacter\n\n**Athlete outcomes that coaches can influence through their coaching practices**"
+ },
+ {
+  "id": "qz-077",
+  "term": "which of the 4C's from Cote and Gilbert's model are performance outcomes?",
+  "def": "competence"
+ },
+ {
+  "id": "qz-078",
+  "term": "What does Horn's model of coaching effectiveness state?",
+  "def": "Emphasizes that coaching success is not solely determined by a coach's actions, but rather, by the interplay of various factors including coach behavior, athlete characteristics, and situational factors."
+ },
+ {
+  "id": "qz-079",
+  "term": "Explain Horn's model of coaching effectiveness",
+  "def": "in addition to the main point being that coaching success is not solely determined by a coach's behavior, it ALSO states that a coach's behavior is influenced by their beliefs. values, and goals AND that these factors, in turn, affect athlete satisfaction, motivation, and performance."
+ },
+ {
+  "id": "qz-080",
+  "term": "How did Cote and Gilbert define coaching success?",
+  "def": "The consistent application of integrated professional, interpersonal, and intrapersonal knowledge to improve athletes' competence, confidence, connection, and character within a specific coaching context."
+ },
+ {
+  "id": "qz-081",
+  "term": "What is an additional element of effective coaching beyond knowledge according to Cote and Gilbert (2009)?",
+  "def": "A coach's ability to establish and foster strong relationships (aka interpersonal knowledge)."
+ },
+ {
+  "id": "qz-082",
+  "term": "According to Jowett (2007), what are the four factors that affect coach-athlete relations?",
+  "def": "Closeness\ncommitment\ncomplementarity\nco-orientation"
+ },
+ {
+  "id": "qz-083",
+  "term": "what is complementarity in the coach-athlete relationship?",
+  "def": "How the coach and athlete cooperate, reflecting the behavioral dimension of their relationship (ex. joking at water breaks)"
+ },
+ {
+  "id": "qz-084",
+  "term": "what is co-orientation in the coach-athlete relationship?",
+  "def": "the degree to which both coach and player share similar perceptions of their relationship, roles, and goals"
+ },
+ {
+  "id": "qz-085",
+  "term": "What is a coach's professional responsibility in shaping the environment?",
+  "def": "to safeguard athlete's well-being both physically (ex. equipment) and psychologically (ex. positive environment)"
+ },
+ {
+  "id": "qz-086",
+  "term": "What is a mastery-oriented climate?",
+  "def": "a setting where skill mastery and individual improvement are emphasized/encouraged, and mistakes are viewed as a learning opportunity"
+ },
+ {
+  "id": "qz-087",
+  "term": "what is an outcome-oriented climate?",
+  "def": "a setting where the focus is on winning, and where high performing athletes receive more attention, and mistakes are met with punishment."
+ },
+ {
+  "id": "qz-088",
+  "term": "according to the international sport coaching framework, what are the two different types of coaching and at what levels?",
+  "def": "participation and performance\n\nparticipation - children, adolescents, and adults\nperformance - emerging athletes, performance athletes, and high performance athletes"
+ },
+ {
+  "id": "qz-089",
+  "term": "According to the international sport coaching framework, what are the 6 primary functions of a coach?",
+  "def": "set the vision and strategy\nshape the environment\nbuild relationships\nconduct practices and prep for competition\nread and react to the field\nlisten and reflect"
+ },
+ {
+  "id": "qz-090",
+  "term": "according to the international sport coaching framework, values, philosophies, and goals to guide action are influenced by what 3 things?",
+  "def": "professional knowledge\ninterpersonal knowledge\nintrapersonal knowledge"
+ },
+ {
+  "id": "qz-091",
+  "term": "What is Chelladurai's Multidimensional Model of Leadership?",
+  "def": "describes how a leader's behavior, influenced by situational, leader, and member characteristics, impacts athlete satisfaction and performance"
+ },
+ {
+  "id": "qz-092",
+  "term": "what is cronbach's alpha?",
+  "def": "-The most common measure of internal consistency reliability is called Cronbach's alpha. Generally, alphas .70 and above are considered acceptable, though of course the higher the better."
+ },
+ {
+  "id": "qz-093",
+  "term": "reliability vs validity?",
+  "def": "reliability = consistent\nvalidity = does the measure do what it set out to do"
+ },
+ {
+  "id": "qz-094",
+  "term": "components of a fixed mindset",
+  "def": "views intelligence as static\navoids challenge\ngives up easily\nsees effort as fruitless\nignores useful negative feedback\nfeels threatened by others' success"
+ },
+ {
+  "id": "qz-095",
+  "term": "Components of a growth mindset",
+  "def": "views intelligence as developable\nembraces challenge\npersists in the face of setbacks\nsees effort as the path to mastery\nlearns from criticism\nfinds lessons and inspiration in the success of others"
+ },
+ {
+  "id": "qz-096",
+  "term": "what are 2 forms for evaluating consultant effectiveness?",
+  "def": "consultant evaluation form\nsession rating scale"
+ },
+ {
+  "id": "qz-097",
+  "term": "what is the consultant evaluation form?",
+  "def": "11pt ordinal scale (reliable/valuable)\ncan be used during/after the season\ncan be used after delivering individual or group sessions"
+ },
+ {
+  "id": "qz-098",
+  "term": "what criterion are included in a consultant evaluation form?",
+  "def": "relationship\ngoals and methods\napproaches taken\noverall fit"
+ },
+ {
+  "id": "qz-099",
+  "term": "what is a case study and why is it used?",
+  "def": "It is an in-depth exploration of a person, group, community project, program, etc.\n\nuseful when practical issues/logistics make it difficult to design a large-scale, causal-inference study\n\nRESULTS ARE NOT GENERALIZABLE"
+ },
+ {
+  "id": "qz-100",
+  "term": "what are four factors that indicate the effectiveness of an intervention?",
+  "def": "quality for support\npsychological skill and well-being\nresponses to support\nperformance\n\n**A case study helps identify all of these factors in totality**"
+ },
+ {
+  "id": "qz-101",
+  "term": "What does RE-AIM stand for?",
+  "def": "Reach\nEffectiveness\nAdoption\nImplementation\nMaintenance\n\n**5 dimensions that help program planners and evaluators understand if a program is effective and sustainable for real-life implementation**"
+ },
+ {
+  "id": "qz-102",
+  "term": "What is the Wingate approach for biofeedback?",
+  "def": "Introduction - learn self-regulation skills\nIntegration - identifying and training the most effective response modality\nsimulation - training with simulated competitive tests\ntransformation - transitioning out of the lab and into the field realization - achieving optimal self regulation in competition"
+ },
+ {
+  "id": "qz-103",
+  "term": "sociograms",
+  "def": "a graph database that depicts the relationship among individuals in a group in order to map the group's social network"
+ },
+ {
+  "id": "qz-104",
+  "term": "what are some physiological aspects of performance that can be trained?",
+  "def": "EMG (muscle tension - mind muscle connection)\nHRV (Emotional regulation for relaxation)\nHR (higher HR usually equates to higher stress)\nPeripheral body temp (higher stress leads to lower peripheral body temp)\nEDA (Electrodermal activity - more arousal = more EDA)\nRespiration rate and depth (increases with arousal)"
+ },
+ {
+  "id": "qz-105",
+  "term": "spectrum of motivation (organismic integration theory - a sub theory of SDT)",
+  "def": "focus is on how social contexts influence the internalization and integration of extrinsic motivation"
+ },
+ {
+  "id": "qz-106",
+  "term": "what are the points on the spectrum of motivation (SDT scale)",
+  "def": "amotivation\nexternal\nintrojected\nidentified\nintegrated\nintrinsic"
+ },
+ {
+  "id": "qz-107",
+  "term": "amotivation",
+  "def": "lack of interest, drive, or motivation to engage in activities or pursue goals"
+ },
+ {
+  "id": "qz-108",
+  "term": "external/extrinsic motivation",
+  "def": "the drive to perform actions is based on factors outside of oneself such as rewards or punishments"
+ },
+ {
+  "id": "qz-109",
+  "term": "introjected motivation",
+  "def": "a type of extrinsic motivation where individuals perform actions due to a sense of obligation or to avoid guilt, rather than internal desires or enjoyment"
+ },
+ {
+  "id": "qz-110",
+  "term": "identified motivation",
+  "def": "when an individual recognizes the value and importance of a task and aligns it with their personal goals/values - even if the task is not inherently enjoyable"
+ },
+ {
+  "id": "qz-111",
+  "term": "integrated motivation",
+  "def": "similar to identified motivation but aligns with self-concept/personal objectives"
+ },
+ {
+  "id": "qz-112",
+  "term": "intrinsic motivation",
+  "def": "participation comes from pure interest in the activity, enjoyment, and inherent satisfaction"
+ },
+ {
+  "id": "qz-113",
+  "term": "cognitive evaluation theory",
+  "def": "sub theory of SDT\nexamines how external factors influence motivation and suggests that events like rewards or feedback can influence an athletes perception of autonomy and competence, subsequently impacting their enjoyment and motivation.\n\nIn short, external pressures can either enhance or diminish the drive to participate."
+ },
+ {
+  "id": "qz-114",
+  "term": "Goal context theory (also known as goal-setting theory)",
+  "def": "a framework that explains how setting specific, challenging goals can enhance motivation and improve performance\n\nconscious goals act as a primary driver of behavior"
+ },
+ {
+  "id": "qz-115",
+  "term": "locus of control",
+  "def": "whether you believe the events that occur around you are self-driven or driven by external factors"
+ },
+ {
+  "id": "qz-116",
+  "term": "triangulation assessment",
+  "def": "a method of gathering evidence of student learning from multiple sources to gain a comprehensive understanding of their understanding and skills\n\ninvolves collecting data through observations, conversations, and student products"
+ },
+ {
+  "id": "qz-117",
+  "term": "multimodal assessment",
+  "def": "a comprehensive evaluation approach that considers multiple aspects of an individual's functioning to understand their psychological state\n\nAssesses for BASIC ID - Behavior, affect, sensation, imagery, cognition, interpersonal relationships, drugs/biology"
+ },
+ {
+  "id": "qz-118",
+  "term": "mindfulness",
+  "def": "a state, disposition, trait, skill, or practice, where awareness emerges through intentional focus on the present moment taking a nonjudgmental outlook to how your experience unfolds"
+ },
+ {
+  "id": "qz-119",
+  "term": "what are 2 aspects of mindfulness training according to Bishop (2004)",
+  "def": "Self-regulation of attention - that is maintained in the immediate experience, allowing for increased recognition of mental events in the present\n\nadopting a particular orientation toward one's experiences in the present moment that is characterized by curiosity, openness, and acceptance"
+ },
+ {
+  "id": "qz-120",
+  "term": "Attentional control theory",
+  "def": "suggests that anxiety can disrupt an athletes ability to manage their attention, resulting in performance decrements\n\nspecifically, anxiety can shift focus from goal-directed attention (on task stimuli) to stimulus driven attention (off-task stimuli) which impacts efficiency and performance"
+ },
+ {
+  "id": "qz-121",
+  "term": "short term memory",
+  "def": "activated memory that holds a few items briefly"
+ },
+ {
+  "id": "qz-122",
+  "term": "working memory",
+  "def": "the part of short-term memory that is concerned with immediate conscious perceptual and linguistic processing."
+ },
+ {
+  "id": "qz-123",
+  "term": "long-term memory",
+  "def": "the relatively permanent storage of information"
+ },
+ {
+  "id": "qz-124",
+  "term": "explicit (declarative) memory",
+  "def": "stores facts and stories"
+ },
+ {
+  "id": "qz-125",
+  "term": "implicit memory",
+  "def": "Memories we don't deliberately remember or reflect on consciously"
+ },
+ {
+  "id": "qz-126",
+  "term": "episodic memory",
+  "def": "recollection of events in our lives"
+ },
+ {
+  "id": "qz-127",
+  "term": "procedural memory",
+  "def": "a type of implicit memory that involves motor skills and behavioral habits\n\n(ex. riding a bike)"
+ },
+ {
+  "id": "qz-128",
+  "term": "Fitts and Posner 3 stage model",
+  "def": "1. Cognitive Stage\n2. Associative Stage\n3. Autonomous Stage\n\na three stage model that explains skill acquisition"
+ },
+ {
+  "id": "qz-129",
+  "term": "explain the cognitive stage of Fitts and Posner's 3-stage model",
+  "def": "focus is on understanding the task, forming a mental picture of the skill, and developing a plan of action\n\nrelying on conscious thought and external feedback, resulting in slow, inefficient movement"
+ },
+ {
+  "id": "qz-130",
+  "term": "explain the associative stage of Fitts and Posner's 3-stage model",
+  "def": "focus is on refining the skill, reducing errors, and developing consistency. Learners begin to associate actions with their outcomes.\n\nmovements become smoother, and more coordinated, but conscious effort is still needed to correct errors & refine technique."
+ },
+ {
+  "id": "qz-131",
+  "term": "explain the autonomous stage of Fitts and Posner's 3-stage model",
+  "def": "performing the skill automatically and efficiently, with minimal conscious thought\n\nmovements are accurate, consistent, and require little attention. Thus, focus can be placed on other aspects of the task, like strategy or tactics."
+ },
+ {
+  "id": "qz-132",
+  "term": "What are some advantages of using subjective/observational assessments?",
+  "def": "can observe individuals in their natural performance environment - richer, more dynamic, and complex.\n\nallows MPCs to observe social engagements, emotional reactions, and mental/physical preparation strategies"
+ },
+ {
+  "id": "qz-133",
+  "term": "what are some drawbacks to observational assessments?",
+  "def": "only an approximation of true behavior when not being observed"
+ },
+ {
+  "id": "qz-134",
+  "term": "what is contextual intelligence and why is it a strength for observational assessment?",
+  "def": "it is the proficiency of adapting knowledge and skills to different situations/environments\n\nobservational assessment can help build contextual intelligence"
+ },
+ {
+  "id": "qz-135",
+  "term": "why might informal observation be preferred?",
+  "def": "while formal, systematic observation is difficult due to dynamic/unpredictable aspects of sport, informal observation can help build contextual intelligence\n\ngained entry is required for informal observation **"
+ },
+ {
+  "id": "qz-136",
+  "term": "what are 3 categories that can be included in observation?",
+  "def": "proxemics - observation of interpersonal relationships\n\nkinesics - factors such as posture and body movement\n\nparalanguage - indicators of client mental status such as volume, speech pattern, rate, and rhythm"
+ },
+ {
+  "id": "qz-137",
+  "term": "what are the 7 subcategories of the ACSI-28 (athletic coping skills inventory)",
+  "def": "coping with adversity\npeaking under pressure\ngoal setting/mental prep\nconcentration\nfreedom from worry\nconfidence and achievement motivation\ncoachability"
+ },
+ {
+  "id": "qz-138",
+  "term": "what does the TOPS assessment measure for?",
+  "def": "test of performance strategies that looks at the following in performance and competition:\n\ngoal setting\nautomaticity\nemotional control\nimagery\nactivation\nself-talk\nrelaxation\nnegative thinking"
+ },
+ {
+  "id": "qz-139",
+  "term": "CSAI-2 (Competitive state anxiety inventory -2)",
+  "def": "looks at the intensity of :\ncognitive anxiety\nsomatic anxiety\nself-confidence in sport"
+ },
+ {
+  "id": "qz-140",
+  "term": "DISC theory",
+  "def": "a model that helps understand and adapt coaching communication styles to different personality types, ultimately enhancing performance and team dynamics\n\nfocus is on observable behaviors related to dominance, influence, steadiness, and conscientiousness, rather than personality traits"
+ },
+ {
+  "id": "qz-141",
+  "term": "process communication model",
+  "def": "a tool used to understand and improve communication, relationships, and performance\n\nit identifies 6 personality types & their communication needs"
+ },
+ {
+  "id": "qz-142",
+  "term": "what are the 6 personality types from the process communication model?",
+  "def": "the thinker\nthe harmonizer\nthe persister\nthe rebel\nthe imaginer\nthe promoter"
+ },
+ {
+  "id": "qz-143",
+  "term": "what is the EQ-I (2.0) Model?",
+  "def": "it is a model of emotional intelligence and is based on 15 competencies grouped into the following 5 composites:\n\ndecision making\ninterpersonal\nself-perception\nself-expression\nstress management"
+ },
+ {
+  "id": "qz-144",
+  "term": "AIQ",
+  "def": "Athlete intelligence quotient\n\nmeasures athletes cognitive skills"
+ },
+ {
+  "id": "qz-145",
+  "term": "reinvestment theory",
+  "def": "posits that athletes under pressure can revert to conscious control of movements that were previously automatic, resulting in performance errors (ex. choking)"
+ },
+ {
+  "id": "qz-146",
+  "term": "What are the 4 different functions of imagery and what are they used for?",
+  "def": "cognitive-general (ex. strategizing)\ncognitive-specific (ex. skill execution)\nmotivation-general (ex. arousal and affect)\nmotivation-specific (ex. goal-oriented responses)"
+ },
+ {
+  "id": "qz-147",
+  "term": "PETTLEP",
+  "def": "Physical\nEnvironment\nTask\nTiming\nLearning\nEmotion\nPerspective"
+ },
+ {
+  "id": "qz-148",
+  "term": "what is the ACE-SI?",
+  "def": "Ask, Care, Escort suicide intervention\n\nThe ARMY's only suicide intervention program"
+ },
+ {
+  "id": "qz-149",
+  "term": "Tuckman's 5 stages of group development",
+  "def": "forming, storming, norming, performing, adjourning"
+ },
+ {
+  "id": "qz-150",
+  "term": "What are some aspects/characteristics of flow",
+  "def": "balance of skill and challenge\ncomplete absorption of activity\nmerging of action and awareness\ntotal concentration\nsense of control\nno goals or rewards external to the activity\neffortless movement\nautotelic experience\nloss of self-consciousness"
+ },
+ {
+  "id": "qz-151",
+  "term": "what are some similarities between flow and peak performance?",
+  "def": "absorption and immersion\neffortless/autopilot/automatic processing\nself-contained (autotelic experience)"
+ },
+ {
+  "id": "qz-152",
+  "term": "what are some differences between flow and peak performance?",
+  "def": "peak performance refers to reaching the highest level of ability and achieving exceptional results in a specific domain\n\nflow is a mental state of complete absorption and focused attention in an activity, characterized by a deep sense of energized focus, full involvement, and enjoyment\n\nmain distinctions - peak performance is focused more on outcomes, while flow is process oriented; peak performance can be mental or physical, while flow is mental; flow can be a path to peak performance but peak performance does not DEPEND on flow state."
+ },
+ {
+  "id": "qz-153",
+  "term": "what is clutch performance?",
+  "def": "making it happen\n\ncan prepare for clutch performance via internal aspects that you can control as well as external pressures"
+ },
+ {
+  "id": "qz-154",
+  "term": "ringleman effect (motivation)",
+  "def": "describes a common productivity problem with teamwork where when the # of team members goes up, individual member productivity goes down."
+ },
+ {
+  "id": "qz-155",
+  "term": "Lewin's behavioral leadership styles",
+  "def": "autocratic\ndemocratic\nlaissez-fair"
+ },
+ {
+  "id": "qz-156",
+  "term": "autocratic leadership style (Lewin)",
+  "def": "authoritarian - makes all the decisions, productive for short-term but detrimental to long-term"
+ },
+ {
+  "id": "qz-157",
+  "term": "democratic leadership (Lewin)",
+  "def": "participating - involves the entire team in decision making, leads to strong engagement and sustained productivity"
+ },
+ {
+  "id": "qz-158",
+  "term": "Laissez-fair (Lewin)",
+  "def": "Delegating - hands off leadership where the team members make all of the decisions (zero leadership)"
+ },
+ {
+  "id": "qz-159",
+  "term": "what type of leadership are Hopton, Phelan, and Barling (2007) known for?",
+  "def": "Transformational Leadership"
+ },
+ {
+  "id": "qz-160",
+  "term": "what is the goal of transformational leadership?",
+  "def": "to transform the attitudes and aspirations of the group by creating and articulating a new mission for the group\n\nleaders and participants engage in mutual processes of raising one another to greater motivation, moral reasoning, and self-consciousness"
+ },
+ {
+  "id": "qz-161",
+  "term": "what are the 4 behaviors of transformational leadership (Hopton, Phelan, Barley, 2007)",
+  "def": "idealized influence\ninspirational motivation\nintellectual stimulation\nindividualized concentration"
+ },
+ {
+  "id": "qz-162",
+  "term": "authentic leadership",
+  "def": "advocating for growth as a leader and a person, rather than just advocating approaches for making change"
+ },
+ {
+  "id": "qz-163",
+  "term": "what are some aspects of authentic leadership?",
+  "def": "internalized moral compass\nrelational transparency\nself-awareness\nexpress faith in their own values and beliefs"
+ },
+ {
+  "id": "qz-164",
+  "term": "what is the leadership scale for sports?",
+  "def": "a multidimensional model of leadership with 5 items and a 5pt likert scale ranging from never to always"
+ },
+ {
+  "id": "qz-165",
+  "term": "what 5 constructs are measured on the leadership scale for sports?",
+  "def": "training/instruction\ndemocratic behavior\nautocratic behavior\nsocial support\npositive feedback and rewarding behavior"
+ },
+ {
+  "id": "qz-166",
+  "term": "multifactorial leadership questionnaire",
+  "def": "assesses for different leadership styles\n\npassive leadership\ntransactional leadership\ntransformational leadership"
+ },
+ {
+  "id": "qz-167",
+  "term": "what are two factors among leadership styles that are most decisive in determining effective sport leaders according to the MLQ?",
+  "def": "individualized consideration\ninspirational motivation"
+ },
+ {
+  "id": "qz-168",
+  "term": "transformational leadership behaviors in athletes and coaches contributes to...?",
+  "def": "greater perceived competence\nintrinsic motivation\nenjoyment\nteam cohesion\nconfidence"
+ },
+ {
+  "id": "qz-169",
+  "term": "athlete leader",
+  "def": "occupies a formal or informal role within the team who influences group members to achieve a common goal"
+ },
+ {
+  "id": "qz-170",
+  "term": "what are the 4 dimensions of athlete leadership according to Fransen & Colleagues (2015)?",
+  "def": "on field: task leader (tactical) & motivational leader\n\noff field: social leader (curates atmosphere) & external leader (communication media, sponsers)"
+ },
+ {
+  "id": "qz-171",
+  "term": "what occurs when all 4 athlete leadership roles are fulfulled?",
+  "def": "more confidence\nhigher team ID\nenhanced team performance outcomes"
+ },
+ {
+  "id": "qz-172",
+  "term": "formal vs informal leadership roles",
+  "def": "formal: prescribed or awarded (captain)\n\ninformal: cultural architects and can change minds of others which aids in team cohesion"
+ },
+ {
+  "id": "qz-173",
+  "term": "social identity approach to athlete leadership",
+  "def": "leadership effectiveness is contingent on how well a leader embodies and represents the shared identity of the group they lead."
+ },
+ {
+  "id": "qz-174",
+  "term": "identity leadership inventory",
+  "def": "states that effective leaders need to be:\n\nin-group prototypes\nin-group champions\nentrepreneurs of identity\nembedders of identity"
+ },
+ {
+  "id": "qz-175",
+  "term": "leader development vs. leadership development",
+  "def": "Leader development:\nDevelops, maintains, & enhances individual leader attributes\n\nLeadership development:\nConcentrates on leader-follower development\nLeadership as social exchange\nInterpersonal competence"
+ },
+ {
+  "id": "qz-176",
+  "term": "what are the 5 core principles of coach effectiveness training according to Smith & Smoll, 2007?",
+  "def": "developmentally oriented philosophy of winning\npositive approach to coaching + reinforcement\nnorms that emphasize athletes' obligation to help + support each other\ndecision making that involves athletes\nincreased self-awareness of one's own behavior and its consequences"
+ },
+ {
+  "id": "qz-177",
+  "term": "cotterill leadership model (2016)",
+  "def": "develop leadership at 3 levels\n- captaincy development\n- leadership skill development\n- personal growth and leadership development"
+ },
+ {
+  "id": "qz-178",
+  "term": "what are the 5R's of Halsam et al?",
+  "def": "reflecting\nrepresenting\nrealizing\nreadying\nreporting\n\n**social identity approach to leadership**"
+ },
+ {
+  "id": "qz-179",
+  "term": "Fransen & Colleages approach to social identity leadership",
+  "def": "focuses on helping leaders foster a sense \"we\" and \"us\" as opposed to individually developing them"
+ },
+ {
+  "id": "qz-180",
+  "term": "universal traits approach for coach leaders",
+  "def": "seeks to understand which personality traits characterize the most successful leaders (not a well supported approach)"
+ },
+ {
+  "id": "qz-181",
+  "term": "situational traits approach to coach leadership",
+  "def": "focuses on traits of a person and characteristics of a specific situation (ex. specific character traits will be more suitable to specific situations)"
+ },
+ {
+  "id": "qz-182",
+  "term": "universal behavior approach to coach leadership",
+  "def": "maintains that people are not born as leaders but are developed into them"
+ },
+ {
+  "id": "qz-183",
+  "term": "situational behavior approach to coach leadership",
+  "def": "identifying behaviors that are successful in specific situations"
+ },
+ {
+  "id": "qz-184",
+  "term": "mediational model of leadership",
+  "def": "proposes that a coach's behavior does not directly influence athlete outcomes but rather the effect is mediated by the athlete's perception and interpretation of that behavior"
+ },
+ {
+  "id": "qz-185",
+  "term": "Chelladurai's model of leadership",
+  "def": "suggests that effective leadership in sports depends on the congruence between three types of leader behavior:\n\nRequired\nActual\nPreferred"
+ }
+]

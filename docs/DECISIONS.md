@@ -87,6 +87,14 @@ Decisions made where the brief left room, plus enough state for a fresh session 
 - **Untimed is labelled, not hidden.** Untimed sittings are scored, count as taken (their questions are seen) and feed the readiness estimate like any practice answers, but carry a note that the score may run higher than on exam day, are left out of the score-gain line, and their answer times are left out of the average pace. With no clock there is no Mode choice (nothing to pause), no time warnings and no pacing line, and an app update may be offered while one is open in the background.
 - **Testing note.** The upgrade test now starts from v1.4.0, the release learners have, with flash progress, a running timed block and a second tab on the old code.
 
+## v1.6.0 (Quizlet cards)
+
+- **Why.** A fellow learner shared a 185-card Quizlet set ("CMPC EXAM") to drill alongside the app's own flash facts.
+- **Kept as written.** `content/quizlet/cmpc-exam.json` holds the terms and definitions exactly as the set's print export has them (line breaks, `**notes**`, spelling), taken from the PDF's text layer so nothing was retyped. The writing rules for flash facts don't apply; the validator checks only the shape. The setup screen says the cards are shared by a fellow learner and not checked against the app's sources.
+- **A separate pool in the same drill.** Study has its own "Quizlet cards" entry, with due cards on Today and a count on Progress. Each card asks the term; the learner picks its definition from four. Progress shares `db.flash` (ids `qz-001`…, never overlapping flash fact ids), so backups, reset and the streak need no changes, and `SCHEMA` stays 1. Counts, rounds and scheduling are per pool.
+- **Wrong options.** Picked each time a card is shown, from the 12 nearest cards in the set (it runs topic by topic, so they are plausible). `content/quizlet-apart.json` lists cards whose definitions could also answer each other's terms (for example "What does Horn's model state?" and "Explain Horn's model"); those are never offered against each other.
+- **The verdict names the letter** ("The answer is B, marked above.") instead of repeating a long definition.
+
 ## Resuming work
 
 - Run `npm ci`, `npm run validate`, `npm test`, `npm run build`, `npm run e2e`.

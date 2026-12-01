@@ -39,6 +39,16 @@ for (const scheme of ['light', 'dark'] as const) {
     await expect(page.getByRole('heading', { name: /Round complete/ })).toBeVisible();
     await axe(page, `${scheme} flash summary`);
     await shot(page, `a11y-${scheme}-flash-summary`);
+    // Quizlet cards: setup, a long multi-line question with its verdict
+    await go(page, 'study');
+    await page.getByRole('button', { name: /Quizlet cards/ }).click();
+    await axe(page, `${scheme} quizlet setup`);
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await go(page, 'flash?n=2&pool=quizlet');
+    await expect(page.locator('#flash-prompt')).toBeVisible();
+    await axe(page, `${scheme} quizlet question`);
+    await page.locator('.flash-opt').nth(1).click();
+    await axe(page, `${scheme} quizlet verdict`); await shot(page, `a11y-${scheme}-quizlet-verdict`);
     // exam screen + navigator + results + review + tutor
     await go(page, 'start/mixed');
     await expect(page.getByRole('heading', { name: 'Mixed exam', level: 1 })).toBeVisible();

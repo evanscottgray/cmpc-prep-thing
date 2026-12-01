@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Flash, KgId, SrsEntry } from '../types';
+import type { Flash, FlashPool, KgId, SrsEntry } from '../types';
 import { ctx } from '../ctx';
 import { navigate } from '../router';
 import { plural } from '../lib/dates';
-import { buildRound, flashCounts, gradeFlash, isAheadNow, isRight, optionOrder, roundStamp } from '../lib/flash';
+import { buildRound, flashBank, flashCounts, gradeFlash, isAheadNow, isQuizlet, isRight, optionOrder, roundStamp, withChoices } from '../lib/flash';
 import { isLight, plan } from '../lib/plan';
 import { Meter, Page, Seg } from '../ui/bits';
 import { Modal } from '../ui/dialog';
@@ -14,53 +14,63 @@ import { CardBody } from './Cards';
 
 const LET = ['A', 'B', 'C', 'D'];
 const MILESTONE = (n: number) => n === 3 || n === 5 || (n >= 10 && n % 5 === 0);
+const NAME: Record<FlashPool, string> = { facts: 'Flash drill', quizlet: 'Quizlet cards' };
+const NOUN: Record<FlashPool, string> = { facts: 'fact', quizlet: 'card' };
+
+/** A Quizlet definition as its author typed it: line breaks kept (by CSS), **emphasis** in bold. */
+const Typed = ({ text }: { text: string }) => <>{text.split('**').map((t, i) => (i % 2 ? <strong>{t}</strong> : t))}</>;
 
 /** Size and topic for a round, from Study. Today starts a mixed round of 10 directly. */
-export function FlashSetup({ onClose }: { onClose: () => void }) {
+export function FlashSetup({ onClose, pool = 'facts' }: { onClose: () => void; pool?: FlashPool }) {
   const [kg, setKg] = useState<KgId | ''>('');
   const db = ctx.store.state;
-  const c = flashCounts(ctx.bank, db, undefined, kg);
+  const qz = pool === 'quizlet';
+  const noun = NOUN[pool];
+  const c = flashCounts(ctx.bank, db, undefined, kg, pool);
   const light = isLight(plan(db).phase);
   const avail = light ? c.practiced : c.total;
   const sizes = ['10', '20'].filter((v, i, a) => i === 0 || Number(a[i - 1]) < avail);
   const [n, setN] = useState('10');
   const size = sizes.includes(n) ? n : sizes[0];
   return (
-    <Modal title="Flash drill" onClose={onClose}>
-      <p class="small muted">Quick recall: multiple choice and true/false, with the reason after each answer. Separate from your exam scores.</p>
-      <label class="field"><span class="label">Topic</span>
+    <Modal title={NAME[pool]} onClose={onClose}>
+      {qz
+        ? <p class="small muted">Terms from a Quizlet set shared by a fellow learner, kept as written and not checked against this app's sources. Pick the matching definition. Separate from your exam scores and the flash drill.</p>
+        : <p class="small muted">Quick recall: multiple choice and true/false, with the reason after each answer. Separate from your exam scores.</p>}
+      {!qz && <label class="field"><span class="label">Topic</span>
         <select class="input" value={kg} onChange={(e) => setKg((e.target as HTMLSelectElement).value as KgId | '')}>
           <option value="">Mixed: all knowledge groups</option>
           {ctx.bank.blueprint.kgs.map((k) => <option value={k.id}>{k.name}</option>)}
         </select>
-      </label>
-      <p class="small muted" aria-live="polite">{light ? `${plural(c.practiced, 'practised fact')} (final days: no new facts)` : `${plural(c.total, 'fact')} · ${c.due} due · ${c.fresh} new`}</p>
-      <div class="field"><span class="label">Facts per round</span>
-        <Seg name="fn" label="Facts per round" value={size} onChange={setN} options={sizes.map((v) => ({ v, label: Number(v) > avail ? `All ${avail}` : v }))} />
+      </label>}
+      <p class="small muted" aria-live="polite">{light ? `${plural(c.practiced, `practised ${noun}`)} (final days: no new ${noun}s)` : `${plural(c.total, noun)} · ${c.due} due · ${c.fresh} new`}</p>
+      <div class="field"><span class="label">{qz ? 'Cards' : 'Facts'} per round</span>
+        <Seg name="fn" label={`${qz ? 'Cards' : 'Facts'} per round`} value={size} onChange={setN} options={sizes.map((v) => ({ v, label: Number(v) > avail ? `All ${avail}` : v }))} />
       </div>
       <div class="btn-row">
         <button class="btn" onClick={onClose}>Cancel</button>
-        <button class="btn primary" disabled={!avail} onClick={() => { onClose(); navigate(`flash?n=${size}${kg ? `&kg=${kg}` : ''}`); }}>Start</button>
+        <button class="btn primary" disabled={!avail} onClick={() => { onClose(); navigate(`flash?n=${size}${kg ? `&kg=${kg}` : ''}${qz ? '&pool=quizlet' : ''}`); }}>Start</button>
       </div>
     </Modal>
   );
 }
 
-/** `#/flash?n=10&kg=G`. "Another round" remounts the round (navigating to the same address wouldn't). */
+/** `#/flash?n=10&kg=G`, or `#/flash?n=10&pool=quizlet`. "Another round" remounts the round (navigating to the same address wouldn't). */
 export function FlashRunner({ query }: { query: URLSearchParams }) {
   const n = Math.max(1, Math.min(50, Number(query.get('n')) || 10));
-  const kg = (query.get('kg') ?? '') as KgId | '';
+  const pool: FlashPool = query.get('pool') === 'quizlet' ? 'quizlet' : 'facts';
+  const kg = pool === 'quizlet' ? '' : (query.get('kg') ?? '') as KgId | '';
   const [round, setRound] = useState(0);
-  return <FlashRound key={`${round}:${n}:${kg}`} n={n} kg={kg} onAgain={() => setRound((r) => r + 1)} />;
+  return <FlashRound key={`${round}:${n}:${kg}:${pool}`} n={n} kg={kg} pool={pool} onAgain={() => setRound((r) => r + 1)} />;
 }
 
 interface Slot { id: string; ahead: boolean; retry: boolean }
 interface Tally { right: number; up: number; sooner: number; run: number; best: number }
 
-function FlashRound({ n, kg, onAgain }: { n: number; kg: KgId | ''; onAgain: () => void }) {
+function FlashRound({ n, kg, pool, onAgain }: { n: number; kg: KgId | ''; pool: FlashPool; onAgain: () => void }) {
   const [stamp] = useState(roundStamp);
   const [roundId] = useState(() => uid('fr'));
-  const [queue, setQueue] = useState<Slot[]>(() => buildRound(ctx.bank, ctx.store.state, n, kg).map((x) => ({ ...x, retry: false })));
+  const [queue, setQueue] = useState<Slot[]>(() => buildRound(ctx.bank, ctx.store.state, n, kg, undefined, undefined, pool).map((x) => ({ ...x, retry: false })));
   const [total] = useState(queue.length);
   const [i, setI] = useState(0);
   const [choice, setChoice] = useState<number | boolean | null>(null);
@@ -70,8 +80,10 @@ function FlashRound({ n, kg, onAgain }: { n: number; kg: KgId | ''; onAgain: () 
   const [card, setCard] = useState<string | null>(null);
   const [t, setT] = useState<Tally>({ right: 0, up: 0, sooner: 0, run: 0, best: 0 });
   const slot = queue[i];
-  const f = slot && ctx.bank.flash?.find((x) => x.id === slot.id);
+  const f = useMemo(() => { const x = slot && flashBank(ctx.bank, pool).find((y) => y.id === slot.id); return x && withChoices(ctx.bank, x); }, [i, slot?.id]); // a Quizlet card gets fresh wrong options each time it's shown
   const order = useMemo(() => (f ? optionOrder(f) : []), [i, f?.id]);
+  const qz = pool === 'quizlet';
+  const noun = NOUN[pool];
   const done = stale || !f;
   const firstTries = queue.slice(0, choice === null ? i : i + 1).filter((s) => !s.retry).length;
 
@@ -128,21 +140,21 @@ function FlashRound({ n, kg, onAgain }: { n: number; kg: KgId | ''; onAgain: () 
     const light = isLight(plan(ctx.store.state).phase);
     const empty = total === 0;
     return (
-      <Page title="Flash drill" backTo="study" tabs={false}>
+      <Page title={NAME[pool]} backTo="study" tabs={false}>
         <div class={`card hero${good && !stale ? ' celebrate' : ''}`}>
           <div class="cheer">
             {!empty && !stale && <span class="cheer-emoji" aria-hidden="true">{good ? '🎉' : '🌱'}</span>}
             <div>
-              <h2 class="cheer-head" style={{ margin: 0 }}>{stale ? 'Round stopped' : empty ? (light ? 'Nothing practised to review yet' : 'No facts to practise') : good ? 'Round complete!' : 'Round complete'}</h2>
+              <h2 class="cheer-head" style={{ margin: 0 }}>{stale ? 'Round stopped' : empty ? (light ? 'Nothing practised to review yet' : `No ${noun}s to practise`) : good ? 'Round complete!' : 'Round complete'}</h2>
               {!empty && !stale && <div class="small muted">{t.right} of {total} right on the first try{t.best >= 3 ? ` · best run ${t.best}` : ''}</div>}
             </div>
           </div>
           {stale ? <p>Your progress was replaced (a reset or restore, maybe in another tab), so this round stopped saving. Start a new round.</p>
-            : empty ? <p class="muted">{light ? 'In the final days the drill only revisits facts you have practised. Light review of concept cards is a good alternative.' : 'There are no flash facts for this choice.'}</p>
+            : empty ? <p class="muted">{light ? `In the final days the drill only revisits ${noun}s you have practised. Light review of concept cards is a good alternative.` : `There are no ${qz ? 'Quizlet cards' : 'flash facts'} for this choice.`}</p>
             : <>
               <p class="tally left"><span><strong>{t.up}</strong> moved up</span><span><strong>{t.sooner}</strong> back sooner</span></p>
-              <p class="muted">{good ? 'Nice work. Facts you knew come back later; the rest come back sooner.' : 'Done. Missed facts come back sooner, which is how they stick.'}</p>
-              <p class="small muted">Flash facts count toward your study streak, not the daily question goal or your exam scores.</p>
+              <p class="muted">{good ? `Nice work. ${qz ? 'Cards' : 'Facts'} you knew come back later; the rest come back sooner.` : `Done. Missed ${noun}s come back sooner, which is how they stick.`}</p>
+              <p class="small muted">{qz ? 'Quizlet cards' : 'Flash facts'} count toward your study streak, not the daily question goal or your exam scores.</p>
             </>}
           <div class="btn-row">
             {!empty && <button class="btn" onClick={onAgain}>Another round</button>}
@@ -158,17 +170,17 @@ function FlashRound({ n, kg, onAgain }: { n: number; kg: KgId | ''; onAgain: () 
   const cardTitle = ctx.bank.cards.find((c) => c.id === f.card)?.title;
   const milestone = answered && ok && !slot.retry && MILESTONE(t.run);
   return (
-    <Page title={slot.retry ? 'One more try' : `Fact ${firstTries + (answered ? 0 : 1)} of ${total}`} backTo="study" closeLabel="Close" tabs={false}>
+    <Page title={slot.retry ? 'One more try' : `${qz ? 'Card' : 'Fact'} ${firstTries + (answered ? 0 : 1)} of ${total}`} backTo="study" closeLabel="Close" tabs={false}>
       <div class="row between small muted" style={{ marginBottom: '.5rem' }}>
-        <span>{ctx.bank.blueprint.kgs.find((k) => k.id === f.kg)?.name}</span>
+        <span>{qz ? 'Quizlet set' : ctx.bank.blueprint.kgs.find((k) => k.id === f.kg)?.name}</span>
         <span class="row" style={{ gap: '.5rem' }}>
           {t.run >= 3 && !milestone && <span class="streak-chip"><span aria-hidden="true">🔥 </span>{t.run} in a row</span>}
-          <span>{Math.min(firstTries, total)} of {total} facts</span>
+          <span>{Math.min(firstTries, total)} of {total} {noun}s</span>
         </span>
       </div>
-      <div class="session-progress"><Meter value={(100 * Math.min(firstTries, total)) / Math.max(1, total)} label={`${Math.min(firstTries, total)} of ${total} facts answered`} /></div>
+      <div class="session-progress"><Meter value={(100 * Math.min(firstTries, total)) / Math.max(1, total)} label={`${Math.min(firstTries, total)} of ${total} ${noun}s answered`} /></div>
       <div class="card flash-card">
-        <div class="eyebrow">{f.type === 'tf' ? 'True or false?' : f.prompt.includes('____') ? 'Fill the blank' : 'Quick recall'}</div>
+        <div class="eyebrow">{qz ? 'Pick the definition' : f.type === 'tf' ? 'True or false?' : f.prompt.includes('____') ? 'Fill the blank' : 'Quick recall'}</div>
         <p class="flash-prompt" id="flash-prompt" tabIndex={-1}>{f.prompt}</p>
         {!answered && <p class="small muted" style={{ margin: 0 }}>Answer in your head first, then tap.</p>}
       </div>
@@ -178,10 +190,10 @@ function FlashRound({ n, kg, onAgain }: { n: number; kg: KgId | ''; onAgain: () 
           </div>
         : <div class="opts flash-opts" role="group" aria-label="Answer options">
             {order.map((o, d) => <button class={`opt flash-opt${answered ? (o === f.answer ? ' is-correct' : o === choice ? ' is-wrong' : ' is-other') : ''}`} disabled={answered} onClick={() => answer(o)}>
-              <span class="opt-main"><span class="letter" aria-hidden="true">{LET[d]}</span><span class="otext"><span class="sr-only">{LET[d]}. </span>{f.options![o]}</span></span>
+              <span class="opt-main"><span class="letter" aria-hidden="true">{LET[d]}</span><span class={`otext${qz ? ' typed' : ''}`}><span class="sr-only">{LET[d]}. </span>{qz ? <Typed text={f.options![o]} /> : f.options![o]}</span></span>
             </button>)}
           </div>}
-      {answered && <FlashVerdict f={f} ok={ok} retry={slot.retry} guessed={guessed} milestone={milestone ? t.run : 0} />}
+      {answered && <FlashVerdict f={f} ok={ok} retry={slot.retry} guessed={guessed} milestone={milestone ? t.run : 0} letter={LET[order.indexOf(f.answer as number)]} />}
       {answered && (
         <div class="row flash-links">
           {cardTitle && <button class="btn ghost small" onClick={() => setCard(f.card)}>Read the concept card</button>}
@@ -202,17 +214,17 @@ function FlashRound({ n, kg, onAgain }: { n: number; kg: KgId | ''; onAgain: () 
   );
 }
 
-function FlashVerdict({ f, ok, retry, guessed, milestone }: { f: Flash; ok: boolean; retry: boolean; guessed: boolean; milestone: number }) {
+function FlashVerdict({ f, ok, retry, guessed, milestone, letter }: { f: Flash; ok: boolean; retry: boolean; guessed: boolean; milestone: number; letter: string }) {
   const key = f.type === 'tf' ? (f.answer ? 'True' : 'False') : f.options![f.answer as number];
   return (
     <div id="flash-verdict" tabIndex={-1} role="status" class={`verdict ${ok ? 'ok' : 'bad'}`}>
       {ok ? <IcCheckCircle /> : <IcXCircle />}
       <span>{ok ? 'Correct' : 'Not quite'}<span class="sr-only">. </span>
         <span class="verdict-sub">
-          {f.type === 'tf' ? `The statement is ${f.answer ? 'true' : 'false'}.` : <>The answer is <strong>{key}</strong>.</>}
+          {f.type === 'tf' ? `The statement is ${f.answer ? 'true' : 'false'}.` : isQuizlet(f) ? <>The answer is <strong>{letter}</strong>, marked above.</> : <>The answer is <strong>{key}</strong>.</>}
         </span>
         {f.correction && <span class="verdict-sub flash-correction"><strong>{f.correction}</strong></span>}
-        <span class="verdict-sub">{f.explain}</span>
+        {f.explain && <span class="verdict-sub">{f.explain}</span>}
         {milestone > 0 && <span class="verdict-extra"><span aria-hidden="true">🔥 </span>That's {milestone} in a row!</span>}
         {!ok && !retry && <span class="verdict-extra"><span aria-hidden="true">↻ </span>This one comes back at the end of the round.</span>}
         {guessed && <span class="verdict-extra"><span aria-hidden="true">↻ </span>Noted as a guess: it comes back sooner.</span>}

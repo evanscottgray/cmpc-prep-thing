@@ -236,10 +236,11 @@ export function Today() {
   const light = isLight(p.phase);
   const goalMet = !light && p.answeredToday >= s.dailyTarget;
   const fc = flashCounts(ctx.bank, db, ymd(now));
-  const firstVisit = !db.attempts.length && !Object.keys(db.cardSrs).length && !fc.practiced;
+  const qc = flashCounts(ctx.bank, db, ymd(now), '', 'quizlet');
+  const firstVisit = !db.attempts.length && !Object.keys(db.cardSrs).length && !fc.practiced && !qc.practiced;
   const skipId = p.primary.kind === 'resume' || p.primary.kind === 'reviewExam' ? p.primary.session.id : undefined;
   const ip = inProgressOf(db, skipId);
-  const hasRight = light || (p.dueItems > 0 && p.primary.kind !== 'review') || p.dueCards > 0 || fc.due > 0 || ip.reviews.length + ip.open.length > 0;
+  const hasRight = light || (p.dueItems > 0 && p.primary.kind !== 'review') || p.dueCards > 0 || fc.due > 0 || qc.due > 0 || ip.reviews.length + ip.open.length > 0;
   const urgent = p.primary.kind === 'resume' || p.primary.kind === 'reviewExam'; // a running timer or a fresh review comes first
   // Only say the exam covered the goal when today's answers from that sitting alone reach it.
   const examToday = p.primary.kind === 'reviewExam' ? db.attempts.filter((a) => a.s === (p.primary as { session: { id: string } }).session.id && ymd(a.t) === ymd(now) && !a.na).length : 0;
@@ -275,12 +276,13 @@ export function Today() {
       <div>
       {hasRight && inProgress}{/* on iPad, beside the recommendation rather than below the fold; phones stack it in the same place */}
 
-      {!light && ((p.dueItems > 0 && p.primary.kind !== 'review') || p.dueCards > 0 || fc.due > 0) && (
+      {!light && ((p.dueItems > 0 && p.primary.kind !== 'review') || p.dueCards > 0 || fc.due > 0 || qc.due > 0) && (
         <div class="section">
           <h2>Due reviews</h2>
           <div class="list">
             {p.dueItems > 0 && p.primary.kind !== 'review' && <button class="list-item" onClick={startReview}><span class="li-main"><span class="li-title">Spaced review</span><span class="li-sub" style={{ display: 'block' }}>Missed and uncertain questions{p.dueItems > REVIEW_MAX && <span class="keep">{` · ${REVIEW_MAX} per session`}</span>}</span></span><span class="badge accent">{p.dueItems} due</span><IcChevron class="chev" /></button>}
             {fc.due > 0 && <button class="list-item" onClick={() => navigate('flash?n=10')}><span class="li-main"><span class="li-title">Flash drill</span><span class="li-sub" style={{ display: 'block' }}>Quick recall facts to check again</span></span><span class="badge accent">{fc.due} due</span><IcChevron class="chev" /></button>}
+            {qc.due > 0 && <button class="list-item" onClick={() => navigate('flash?n=10&pool=quizlet')}><span class="li-main"><span class="li-title">Quizlet cards</span><span class="li-sub" style={{ display: 'block' }}>Terms to check again</span></span><span class="badge accent">{qc.due} due</span><IcChevron class="chev" /></button>}
             {p.dueCards > 0 && <a class="list-item" href="#/cards/study"><span class="li-main"><span class="li-title">Concept cards</span><span class="li-sub" style={{ display: 'block' }}>{p.dueCards < 12 ? `${p.dueCards} due, then new cards` : 'Cards to recall again'}</span></span><span class="badge accent">{p.dueCards} due</span><IcChevron class="chev" /></a>}
           </div>
         </div>
@@ -293,6 +295,7 @@ export function Today() {
             <ListLink onClick={startQuiz} title={openQuiz() ? 'Resume quick quiz' : 'Quick quiz'} sub={(() => { const q = openQuiz(); return q ? `${q.revealed.length} of ${q.items.length} answered` : '10 questions'; })()} />
             {p.dueItems > 0 && <ListLink onClick={startReview} title="Spaced review" sub="A short set of questions you missed before" />}
             {fc.practiced > 0 && <ListLink onClick={() => navigate('flash?n=10')} title="Flash drill" sub="Facts you've practised, no new ones" />}
+            {qc.practiced > 0 && <ListLink onClick={() => navigate('flash?n=10&pool=quizlet')} title="Quizlet cards" sub="Cards you've practised, no new ones" />}
           </div>
         </div>
       )}

@@ -3,7 +3,8 @@ import { ctx } from '../../src/ctx';
 import { localKv, memoryKv, type Kv } from '../../src/lib/db';
 import { Store, cleanFlash, emptyState, loadState } from '../../src/lib/store';
 import { makeBackup, parseBackup, summarize } from '../../src/lib/backup';
-import { buildRound, flashCounts, gradeFlash, isAheadNow, roundStamp } from '../../src/lib/flash';
+import { buildRound, flashBank, flashCounts, gradeFlash, isAheadNow, roundStamp, withChoices } from '../../src/lib/flash';
+import { rng } from '../../src/lib/rng';
 import { studyDays } from '../../src/lib/streak';
 import { addDays, ymd } from '../../src/lib/dates';
 import type { Bank, DbState, Flash, KgId } from '../../src/types';
@@ -214,6 +215,46 @@ describe('counts and rounds', () => {
     const d = ymd();
     expect(studyDays({ ...ctx.store.state, attempts: [], cardSrs: {}, meta: { ...ctx.store.state.meta, days: [] }, flash: { srs: {}, days: [d] } }).has(d)).toBe(true);
     expect(studyDays({ ...legacyState(), flash: undefined } as unknown as DbState).size).toBeGreaterThan(0); // an old state shape doesn't crash
+  });
+});
+
+describe('Quizlet pool', () => {
+  const set = base.quizlet!;
+  it('holds the whole set as written, each term asked with its own definition as the answer', () => {
+    expect(set).toHaveLength(185);
+    const qz = flashBank(bank, 'quizlet');
+    expect(qz.map((f) => f.id)).toEqual(set.map((q) => q.id));
+    expect(qz[184]).toMatchObject({ id: 'qz-185', prompt: "Chelladurai's model of leadership", type: 'mc', answer: 0 });
+    expect(set[184].def).toBe('suggests that effective leadership in sports depends on the congruence between three types of leader behavior:\n\nRequired\nActual\nPreferred');
+  });
+  it('is counted and drilled apart from the flash facts', () => {
+    const stamp = roundStamp();
+    gradeFlash('qz-001', 'right', undefined, false, stamp);
+    gradeFlash('fl-g-001', 'right', undefined, false, stamp);
+    expect(flashCounts(bank, ctx.store.state)).toMatchObject({ total: FLASH.length, practiced: 1 });
+    expect(flashCounts(bank, ctx.store.state, undefined, '', 'quizlet')).toMatchObject({ total: 185, practiced: 1, fresh: 184 });
+    const r = buildRound(bank, ctx.store.state, 10, '', rng(1), undefined, 'quizlet');
+    expect(r).toHaveLength(10);
+    expect(r.every((x) => x.id.startsWith('qz-'))).toBe(true);
+    expect(buildRound(bank, ctx.store.state, 50).every((x) => x.id.startsWith('fl-'))).toBe(true);
+  });
+  it('offers its definition and three different ones from cards that cannot also answer it', () => {
+    const byDef = new Map(set.map((q) => [q.def, q]));
+    for (const f of flashBank(bank, 'quizlet')) for (let seed = 1; seed <= 5; seed++) {
+      const me = set.find((q) => q.id === f.id)!;
+      const o = withChoices(bank, f, rng(seed)).options!;
+      expect(o).toHaveLength(4);
+      expect(o[0]).toBe(me.def);
+      expect(new Set(o).size).toBe(4);
+      for (const d of o.slice(1)) { const q = byDef.get(d)!; expect(me.same && q.same === me.same, `${f.id} offered ${q.id}`).toBeFalsy(); }
+    }
+    const f = flashBank(bank, 'quizlet').find((x) => x.id === 'qz-078')!; // What does Horn's model of coaching effectiveness state?
+    const next = set.find((q) => q.id === 'qz-079')!.def; // Explain Horn's model…: the card beside it, which also answers it
+    const near = set.find((q) => q.id === 'qz-077')!.def;
+    const seen = Array.from({ length: 50 }, (_, i) => withChoices(bank, f, rng(i + 1)).options!);
+    expect(seen.some((o) => o.includes(next))).toBe(false);
+    expect(seen.some((o) => o.includes(near))).toBe(true); // other neighbours do come up
+    expect(withChoices(bank, FLASH[0])).toBe(FLASH[0]); // flash facts keep their written options
   });
 });
 
