@@ -406,6 +406,24 @@ if (flashArg) {
   const flashStats = flash.length ? validateFlashSet('flash', flash, cards, true) : null;
   for (const f of flash) if (byId.has(f.id) || cids.has(f.id)) err(`flash id ${f.id} collides with an item or card id`);
 
+  // Quizlet cards (optional): kept as their author wrote them, so only the shape is checked, not the writing rules
+  const quizlet = loadDir('content/quizlet').flatMap(loadArray);
+  const qids = new Set();
+  for (const q of quizlet) {
+    if (!/^qz-\d{3}$/.test(q.id ?? '')) err(`${q._file}: bad Quizlet id ${q.id}`);
+    if (qids.has(q.id) || byId.has(q.id) || cids.has(q.id) || flash.some((f) => f.id === q.id)) err(`duplicate Quizlet id ${q.id}`);
+    qids.add(q.id);
+    for (const k of ['term', 'def']) if (typeof q[k] !== 'string' || !q[k].trim()) err(`${q.id}: ${k} must be non-empty text`);
+    const extra = Object.keys(q).filter((k) => !['id', 'term', 'def', '_file'].includes(k)); if (extra.length) err(`${q.id}: unknown fields ${extra.join(', ')}`);
+  }
+  const apart = fs.existsSync(path.join(ROOT, 'content/quizlet-apart.json')) ? rd('content/quizlet-apart.json').groups : [];
+  const grouped = new Set();
+  for (const g of apart) {
+    if (!Array.isArray(g) || g.length < 2) err(`quizlet-apart: a group needs at least 2 ids (${JSON.stringify(g)})`);
+    for (const id of g ?? []) { if (!qids.has(id)) err(`quizlet-apart: unknown id ${id}`); if (grouped.has(id)) err(`quizlet-apart: ${id} is in two groups`); grouped.add(id); }
+  }
+  if (quizlet.length && new Set(quizlet.map((q) => q.def)).size < 4) err('Quizlet set needs at least 4 different definitions (one answer and three distractors)');
+
   // ---------- stats ----------
   const tally = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
   const usedRefs = tally(items.flatMap((x) => x.refs || []), (r) => r);
@@ -427,6 +445,7 @@ if (flashArg) {
     nearDuplicateWarnings: dupes.filter(([, , s]) => s >= 0.35).length,
     cards: { total: cards.length, byKg: tally(cards, (c) => c.kg), ethicsPrinciples: principles, ethicsStandards: standards },
     ...(flashOut ? { flash: flashOut } : {}),
+    ...(quizlet.length ? { quizlet: quizlet.length } : {}),
     references: { registry: Object.keys(refs).length, cited: Object.keys(usedRefs).length, aaspListCited: Object.keys(usedRefs).filter((r) => refs[r]?.aasp).length },
   };
   fs.writeFileSync(path.join(ROOT, 'docs/content-stats.json'), JSON.stringify(stats, null, 2) + '\n');

@@ -11,6 +11,9 @@ const list = (d) => fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join
 const items = list('content/items').flatMap((f) => rd(`content/items/${f}`));
 const cards = list('content/cards').flatMap((f) => rd(`content/cards/${f}`));
 const flash = list('content/flash').flatMap((f) => rd(`content/flash/${f}`));
+const quizlet = list('content/quizlet').flatMap((f) => rd(`content/quizlet/${f}`)); // kept in set order (distractors come from nearby cards)
+// Cards that could answer each other share a `same` key, so neither is offered as a wrong option for the other.
+const same = new Map((fs.existsSync(path.join(ROOT, 'content/quizlet-apart.json')) ? rd('content/quizlet-apart.json').groups : []).flatMap((g) => g.map((id) => [id, g[0]])));
 const bp = rd('content/blueprint.json');
 const refs = rd('content/references.json').refs;
 
@@ -48,9 +51,10 @@ const body = {
   cards: cards.map(({ _file, body, ...c }) => ({ ...c, body: paragraphs(body) })),
   refs: refOut,
   ...(flash.length ? { flash: flash.map(({ _file, ...f }) => f) } : {}),
+  ...(quizlet.length ? { quizlet: quizlet.map(({ id, term, def }) => ({ id, term, def, ...(same.has(id) ? { same: same.get(id) } : {}) })) } : {}),
 };
 const json = JSON.stringify(body);
 const version = crypto.createHash('sha256').update(json).digest('hex').slice(0, 12);
 fs.mkdirSync(path.join(ROOT, 'public/data'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'public/data/bank.json'), JSON.stringify({ version, ...body }));
-console.log(`bank.json: ${items.length} items, ${cards.length} cards, ${flash.length} flash facts, ${Object.keys(refOut).length} refs, version ${version}, ${(json.length / 1024).toFixed(0)} KB`);
+console.log(`bank.json: ${items.length} items, ${cards.length} cards, ${flash.length} flash facts, ${quizlet.length} Quizlet cards, ${Object.keys(refOut).length} refs, version ${version}, ${(json.length / 1024).toFixed(0)} KB`);

@@ -11,6 +11,7 @@ import { ListLink, Page, Seg } from '../ui/bits';
 import { Modal, alertDialog } from '../ui/dialog';
 import { openQuiz, startQuiz, startReview } from './Today';
 import { FlashSetup } from './Flash';
+import type { FlashPool } from '../types';
 import { flashCounts } from '../lib/flash';
 
 type Pick = { title: string; src: DrillSource } | null;
@@ -19,8 +20,9 @@ export function Study() {
   const db = useDb();
   const [pick, setPick] = useState<Pick>(null);
   const [chooser, setChooser] = useState<'domain' | 'kg' | null>(null);
-  const [flashOpen, setFlashOpen] = useState(false);
+  const [flashOpen, setFlashOpen] = useState<FlashPool | null>(null);
   const fc = flashCounts(ctx.bank, db);
+  const qc = flashCounts(ctx.bank, db, undefined, '', 'quizlet');
   const bp = ctx.bank.blueprint;
   const stats = itemStats(db.attempts);
   const avail = availableItems(ctx.bank, db);
@@ -69,7 +71,8 @@ export function Study() {
       <div class="section">
         <h2>Short sessions</h2>
         <div class="list">
-          {fc.total > 0 && <ListLink onClick={() => setFlashOpen(true)} title="Flash drill" sub="Quick recall: multiple choice and true/false" right={fc.due ? <span class="badge accent">{fc.due} due</span> : fc.practiced === 0 ? <span class="badge accent">New</span> : undefined} />}
+          {fc.total > 0 && <ListLink onClick={() => setFlashOpen('facts')} title="Flash drill" sub="Quick recall: multiple choice and true/false" right={fc.due ? <span class="badge accent">{fc.due} due</span> : fc.practiced === 0 ? <span class="badge accent">New</span> : undefined} />}
+          {qc.total > 0 && <ListLink onClick={() => setFlashOpen('quizlet')} title="Quizlet cards" sub={`${qc.total} terms from a shared set: pick the definition`} right={qc.due ? <span class="badge accent">{qc.due} due</span> : qc.practiced === 0 ? <span class="badge accent">New</span> : undefined} />}
           <ListLink href="#/start/block" title="Exam-pace block" sub="23 questions in 18 minutes — a fifth of an exam" />
           <ListLink onClick={startQuiz} title="Quick quiz" sub={open ? `Resume: ${open.revealed.length} of ${open.items.length} answered` : '10 questions, about 8 minutes'} />
           {due ? <ListLink onClick={startReview} title="Spaced review" sub="Missed and uncertain questions, timed to your exam date" right={<span class="badge accent">{due} due</span>} />
@@ -95,7 +98,7 @@ export function Study() {
         </Modal>
       )}
       {pick && <DrillSetup title={pick.title} src={pick.src} onClose={() => setPick(null)} />}
-      {flashOpen && <FlashSetup onClose={() => setFlashOpen(false)} />}
+      {flashOpen && <FlashSetup pool={flashOpen} onClose={() => setFlashOpen(null)} />}
     </Page>
   );
 }

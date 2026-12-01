@@ -184,7 +184,7 @@ test('restoring a backup without flash progress says it will be cleared', async 
   const legacy = { app: 'cmpc-prep', kind: 'backup', schema: 1, exportedAt: new Date().toISOString(), appVersion: '1.3.0', contentVersion: 'x',
     state: { settings: { onboarded: true }, attempts: [], sessions: {}, srs: {}, cardSrs: {}, reports: [], hidden: [], meta: { createdAt: 1, schema: 1 } } };
   await page.locator('#restore-file').setInputFiles({ name: 'old.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(legacy)) });
-  await expect(page.getByRole('dialog')).toContainText('This backup has no flash drill progress, so your current flash progress (1 fact) will be cleared.');
+  await expect(page.getByRole('dialog')).toContainText('This backup has no flash drill progress, so your current flash progress (1 card) will be cleared.');
   await shot(page, '65-restore-flash-note');
 });
 

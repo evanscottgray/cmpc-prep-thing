@@ -653,6 +653,7 @@ ol.howto { padding-left: 1.3rem; } ol.howto li { margin-bottom: .5rem; }
 .flash-opt[disabled] { cursor: default; }
 .flash-opt.is-other { border-color: var(--border); }
 .flash-opt.is-other .otext { color: var(--muted); }
+.otext.typed { white-space: pre-line; } /* Quizlet definitions keep their line breaks */
 .flash-opt.is-correct .letter { border-color: var(--ok); color: var(--ok); }
 .flash-opt.is-wrong .letter { border-color: var(--bad); color: var(--bad); }
 .flash-correction { margin-top: .3rem; }

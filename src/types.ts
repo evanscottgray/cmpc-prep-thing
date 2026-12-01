@@ -14,9 +14,12 @@ export interface Card {
 }
 /** A flash fact: a short recall question grounded in one concept card (separate from the exam-style items). */
 export interface Flash {
-  id: string; kg: KgId; card: string; type: 'mc' | 'tf'; prompt: string;
+  id: string; kg?: KgId; card: string; type: 'mc' | 'tf'; prompt: string; // kg: absent for a Quizlet card
   options?: string[]; answer: number | boolean; correction?: string; explain: string; refs: string[];
 }
+/** A term card from a shared Quizlet set, kept as its author wrote it (drilled as a separate pool). */
+export interface QuizletCard { id: string; term: string; def: string; same?: string } // same: cards that could answer each other share it
+export type FlashPool = 'facts' | 'quizlet';
 export interface Blueprint {
   domains: { id: DomainId; name: string; weight: number }[];
   kgs: { id: KgId; name: string; weight: number }[];
@@ -27,6 +30,7 @@ export interface Blueprint {
 export interface Bank {
   version: string; blueprint: Blueprint; items: Item[]; cards: Card[];
   flash?: Flash[];                       // absent in a bank cached by an older app
+  quizlet?: QuizletCard[];               // the same
   refs: Record<string, { s: string; c: string }>;
 }
 
