@@ -1,5 +1,5 @@
 /* CMPC Prep service worker. Generated precache list; cache-first; updates wait for the app's go-ahead. */
-const VERSION = '1.7.0-7096a11915';
+const VERSION = '1.7.0-d8dc18bc17';
 const CACHE = `cmpc-prep-${VERSION}`;
 const PRECACHE = ["./","./assets/index-C2I-d7K5.js","./assets/index-DonMonj0.css","./data/bank.json","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./manifest.webmanifest"];
 

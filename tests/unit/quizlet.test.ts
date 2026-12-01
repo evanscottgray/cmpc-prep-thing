@@ -112,6 +112,10 @@ describe('Quizlet cards: the answer can\'t be told by its look', () => {
     expect(shown('qz-138', 1).before!.options!.every((o) => !o.includes('test of performance strategies'))).toBe(true);
     expect(shown('qz-152', 1).before!.options!.every((o) => o.startsWith('main distinctions'))).toBe(true);
     expect(shown('qz-175', 1).before!.options!.every((o) => o.startsWith('Leader development:'))).toBe(true); // a short heading stays
+    // leader vs leadership development: knowing where any one line belongs still leaves two options
+    const heading = (o: string, line: string) => o.indexOf(line) < o.indexOf('Leadership development:');
+    const opts175 = shown('qz-175', 1).options!;
+    for (const line of lines(card('qz-175').def).filter((l) => !l.endsWith(':'))) expect(opts175.filter((o) => heading(o, line) === heading(opts175[0], line)).length, line).toBeGreaterThanOrEqual(2);
   });
 
   it('a question that names its choices offers those choices', () => {
