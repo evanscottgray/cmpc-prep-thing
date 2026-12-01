@@ -654,6 +654,9 @@ ol.howto { padding-left: 1.3rem; } ol.howto li { margin-bottom: .5rem; }
 .flash-opt.is-other { border-color: var(--border); }
 .flash-opt.is-other .otext { color: var(--muted); }
 .otext.typed { white-space: pre-line; } /* Quizlet definitions keep their line breaks */
+.flash-prompt.flash-def { font-size: 1.05rem; font-weight: 500; white-space: pre-line; } /* a Quizlet definition asked for its term */
+.blank { display: inline-block; width: 3.5em; height: 1.1em; vertical-align: -.25em; border-bottom: 2px solid currentColor; } /* the same width whatever it hides */
+mark.filled { background: var(--accent-soft); color: inherit; font-weight: 650; border-radius: 4px; padding: 0 .15em; }
 .flash-opt.is-correct .letter { border-color: var(--ok); color: var(--ok); }
 .flash-opt.is-wrong .letter { border-color: var(--bad); color: var(--bad); }
 .flash-correction { margin-top: .3rem; }

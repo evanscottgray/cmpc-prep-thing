@@ -5,10 +5,11 @@ import { dueIds, scheduleCard, type Grade } from './srs';
 import { areaAccuracy, itemStats, smooth } from './stats';
 import { isLight, plan } from './plan';
 import { shuffle } from './rng';
+export { boldRuns, withChoices } from './quizlet';
 
 // Flash drill: short fact questions with their own progress (`db.flash`). Nothing here reads or writes
 // attempts, sessions, srs, cardSrs, settings or meta, so exam scores and readiness can't change.
-// Two pools share it: the written flash facts, and a Quizlet set drilled as "pick the definition".
+// Two pools share it: the written flash facts, and a Quizlet set matched term to definition (see quizlet.ts).
 // Their ids never overlap, so each pool's progress is counted apart.
 
 export const MASTERED = 3; // review level counted as mastered
@@ -21,27 +22,6 @@ function quizletFacts(bank: Bank): Flash[] {
   let v = qzFacts.get(bank);
   if (!v) { v = (bank.quizlet ?? []).map((q) => ({ id: q.id, card: q.id, type: 'mc', prompt: q.term, options: [q.def], answer: 0, explain: '', refs: [] })); qzFacts.set(bank, v); }
   return v;
-}
-
-/** A Quizlet definition split into plain and bold runs: only paired `**…**` is bold; a lone `**` stays as typed. */
-export const boldRuns = (text: string): [string, boolean][] =>
-  text.split(/(\*\*[\s\S]+?\*\*)/).filter(Boolean).map((t) => (/^\*\*[\s\S]+\*\*$/.test(t) ? [t.slice(2, -2), true] : [t, false]));
-
-const NEAR = 12; // the set runs topic by topic, so nearby cards make plausible wrong options
-/**
- * A Quizlet card ready to show: its definition (option 0) and three others, drawn from the nearest cards in the set
- * that can't also answer it (not marked the same, not the same text). Other facts come back unchanged.
- */
-export function withChoices(bank: Bank, f: Flash, rand = Math.random): Flash {
-  if (!isQuizlet(f)) return f;
-  const set = bank.quizlet ?? [];
-  const at = set.findIndex((q) => q.id === f.id);
-  const me = set[at];
-  if (!me) return f;
-  const near = set.map((q, j) => ({ q, d: Math.abs(j - at) }))
-    .filter(({ q }) => q.id !== me.id && q.def !== me.def && !(me.same && q.same === me.same))
-    .sort((a, b) => a.d - b.d).slice(0, NEAR).map(({ q }) => q.def);
-  return { ...f, options: [me.def, ...[...new Set(shuffle(near, rand))].slice(0, 3)] };
 }
 
 /** Entries for facts that are still in the bank (removed facts stay stored but are ignored). */

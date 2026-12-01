@@ -72,7 +72,7 @@ export function Study() {
         <h2>Short sessions</h2>
         <div class="list">
           {fc.total > 0 && <ListLink onClick={() => setFlashOpen('facts')} title="Flash drill" sub="Quick recall: multiple choice and true/false" right={fc.due ? <span class="badge accent">{fc.due} due</span> : fc.practiced === 0 ? <span class="badge accent">New</span> : undefined} />}
-          {qc.total > 0 && <ListLink onClick={() => setFlashOpen('quizlet')} title="Quizlet cards" sub={`${qc.total} terms from a shared set: pick the definition`} right={qc.due ? <span class="badge accent">{qc.due} due</span> : qc.practiced === 0 ? <span class="badge accent">New</span> : undefined} />}
+          {qc.total > 0 && <ListLink onClick={() => setFlashOpen('quizlet')} title="Quizlet cards" sub={`${qc.total} terms from a shared set: match terms and definitions`} right={qc.due ? <span class="badge accent">{qc.due} due</span> : qc.practiced === 0 ? <span class="badge accent">New</span> : undefined} />}
           <ListLink href="#/start/block" title="Exam-pace block" sub="23 questions in 18 minutes — a fifth of an exam" />
           <ListLink onClick={startQuiz} title="Quick quiz" sub={open ? `Resume: ${open.revealed.length} of ${open.items.length} answered` : '10 questions, about 8 minutes'} />
           {due ? <ListLink onClick={startReview} title="Spaced review" sub="Missed and uncertain questions, timed to your exam date" right={<span class="badge accent">{due} due</span>} />

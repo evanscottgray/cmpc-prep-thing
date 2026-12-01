@@ -239,22 +239,12 @@ describe('Quizlet pool', () => {
     expect(r.every((x) => x.id.startsWith('qz-'))).toBe(true);
     expect(buildRound(bank, ctx.store.state, 50).every((x) => x.id.startsWith('fl-'))).toBe(true);
   });
-  it('offers its definition and three different ones from cards that cannot also answer it', () => {
-    const byDef = new Map(set.map((q) => [q.def, q]));
-    for (const f of flashBank(bank, 'quizlet')) for (let seed = 1; seed <= 5; seed++) {
-      const me = set.find((q) => q.id === f.id)!;
-      const o = withChoices(bank, f, rng(seed)).options!;
-      expect(o).toHaveLength(4);
-      expect(o[0]).toBe(me.def);
-      expect(new Set(o).size).toBe(4);
-      for (const d of o.slice(1)) { const q = byDef.get(d)!; expect(me.same && q.same === me.same, `${f.id} offered ${q.id}`).toBeFalsy(); }
-    }
+  it('never offers a card that could also answer it (the rest is in quizlet.test.ts)', () => {
     const f = flashBank(bank, 'quizlet').find((x) => x.id === 'qz-078')!; // What does Horn's model of coaching effectiveness state?
-    const next = set.find((q) => q.id === 'qz-079')!.def; // Explain Horn's model…: the card beside it, which also answers it
-    const near = set.find((q) => q.id === 'qz-077')!.def;
+    const next = set.find((q) => q.id === 'qz-079')!; // Explain Horn's model…: the card beside it, which also answers it
     const seen = Array.from({ length: 50 }, (_, i) => withChoices(bank, f, rng(i + 1)).options!);
-    expect(seen.some((o) => o.includes(next))).toBe(false);
-    expect(seen.some((o) => o.includes(near))).toBe(true); // other neighbours do come up
+    expect(seen.some((o) => o.includes(next.def) || o.includes(next.term))).toBe(false);
+    expect(seen.every((o) => o.length === 4 && new Set(o).size === 4)).toBe(true);
     expect(withChoices(bank, FLASH[0])).toBe(FLASH[0]); // flash facts keep their written options
   });
   it('shows paired **notes** in bold and leaves a lone ** as typed', () => {
